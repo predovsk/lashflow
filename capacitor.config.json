@@ -1,0 +1,8 @@
+{
+  "appId": "com.studioanamanoel.lashflow",
+  "appName": "LashFlow",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

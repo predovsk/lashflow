@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LashFlow — Agenda &amp; Finanças</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LashFlow" />
+  <meta name="theme-color" content="#0D0B14" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23A855F7'/%3E%3Cstop offset='100%25' stop-color='%237E22CE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cg transform='translate(12,12) scale(1.66)' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-6 10-6 10 6 10 6'/%3E%3Cpath d='M4 10l-1.5-3'/%3E%3Cpath d='M8 7.5L7 4'/%3E%3Cpath d='M12 6V2.5'/%3E%3Cpath d='M16 7.5L17 4'/%3E%3Cpath d='M20 10l1.5-3'/%3E%3Ccircle cx='12' cy='13' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23A855F7'/%3E%3Cstop offset='100%25' stop-color='%237E22CE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cg transform='translate(12,12) scale(1.66)' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-6 10-6 10 6 10 6'/%3E%3Cpath d='M4 10l-1.5-3'/%3E%3Cpath d='M8 7.5L7 4'/%3E%3Cpath d='M12 6V2.5'/%3E%3Cpath d='M16 7.5L17 4'/%3E%3Cpath d='M20 10l1.5-3'/%3E%3Ccircle cx='12' cy='13' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            rosewood: {
+              50: '#0D0B14',
+              100: '#1D172B',
+              200: '#2E2445',
+              300: '#4C3B73',
+              500: '#A855F7',
+              600: '#9333EA',
+              700: '#7E22CE',
+              800: '#C084FC',
+              900: '#F5F3FF'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #07060B;
+      color: #F5F3FF;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input, select, textarea {
+      background-color: #1A1426 !important;
+      color: #F5F3FF !important;
+      border-color: #32274A !important;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #7E7499 !important;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.2s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#07060B]">
+
+  <!-- Mobile-First App Shell (iPhone-like experience, responsive on desktop) -->
+  <div class="w-full max-w-md min-h-screen bg-rosewood-50 shadow-2xl flex flex-col relative overflow-x-hidden">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-[#120E1C]/95 backdrop-blur-md border-b border-rosewood-100 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rosewood-500 to-rosewood-700 flex items-center justify-center text-white shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6"/>
+            <path d="M4 10l-1.5-3"/>
+            <path d="M8 7.5L7 4"/>
+            <path d="M12 6V2.5"/>
+            <path d="M16 7.5L17 4"/>
+            <path d="M20 10l1.5-3"/>
+            <circle cx="12" cy="13" r="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm font-bold text-rosewood-900 leading-tight">Studio Ana Manoel</h1>
+          <p class="text-[11px] text-rosewood-500 font-medium" id="header-subtitle">Agenda &amp; Finanças</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-backup" type="button" title="Backup e Restauração" class="p-1.5 rounded-lg bg-[#261D3B] text-purple-200 border border-purple-500/30 hover:bg-purple-800/40 transition" aria-label="Backup">
+          <i data-lucide="hard-drive-download" class="w-4 h-4"></i>
+        </button>
+        <button id="btn-block-time" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#261D3B] text-purple-200 border border-purple-500/30 text-xs font-semibold flex items-center gap-1 hover:bg-purple-800/40 transition">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>Bloquear</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="app-content" class="flex-1 overflow-y-auto pb-24 px-4 pt-3 space-y-4">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- Floating Action Button (Contextual) -->
+    <button id="fab-add" type="button" aria-label="Adicionar novo" class="fixed bottom-20 right-4 md:right-auto md:ml-[380px] z-30 w-13 h-13 px-4 py-3 rounded-full bg-gradient-to-r from-rosewood-600 to-rosewood-700 text-white shadow-lg shadow-rosewood-500/30 flex items-center gap-1.5 font-semibold text-sm hover:scale-105 active:scale-95 transition">
+      <i data-lucide="plus" class="w-5 h-5"></i>
+      <span id="fab-label">Agendar</span>
+    </button>
+
+    <!-- Bottom Tab Bar (iOS Style) -->
+    <nav class="fixed bottom-0 w-full max-w-md z-30 bg-[#120E1C]/95 backdrop-blur-md border-t border-rosewood-100 px-2 py-1.5 flex items-center justify-around">
+      <button type="button" data-tab="agenda" class="tab-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-purple-400 font-semibold transition">
+        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+        <span class="text-[11px]">Agenda</span>
+      </button>
+      <button type="button" data-tab="financas" class="tab-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-purple-300/50 font-medium transition">
+        <i data-lucide="wallet" class="w-5 h-5"></i>
+        <span class="text-[11px]">Finanças</span>
+      </button>
+      <button type="button" data-tab="clientes" class="tab-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-purple-300/50 font-medium transition">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span class="text-[11px]">Clientes</span>
+      </button>
+      <button type="button" data-tab="servicos" class="tab-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-purple-300/50 font-medium transition">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span class="text-[11px]">Serviços</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modal-container" class="w-full max-w-md bg-[#161222] rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col animate-slide-up overflow-hidden">
+      <!-- Modal content injected here -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#241B38] border border-purple-500/40 text-white text-xs font-medium shadow-lg flex items-center gap-2 transition">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Ação realizada</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'lashflow_studio_v1';
+      const TODAY_ISO = '2026-12-15';
+
+      const DEFAULT_DATA = {
+        activeTab: 'agenda',
+        selectedDate: TODAY_ISO,
+        agendaCalView: 'semana',
+        agendaCalMonth: '2026-12',
+        agendaFilter: 'todos',
+        financePeriod: 'mes',
+        financeMonth: TODAY_ISO.slice(0, 7),
+        financeMonthPickerOpen: false,
+        financePickerYear: Number(TODAY_ISO.slice(0, 4)),
+        financeFilter: 'todos',
+        monthlyGoal: 8500,
+        glueOpenedDate: '2026-11-20',
+        companyInfo: { cnpj: '', taxRegime: 'MEI' },
+        services: [
+          { id: 's1', name: 'Volume Brasileiro', category: 'Extensão', duration: 120, price: 180, online: true },
+          { id: 's2', name: 'Fio a Fio Clássico', category: 'Extensão', duration: 100, price: 150, online: true },
+          { id: 's3', name: 'Mega Volume', category: 'Extensão', duration: 150, price: 220, online: true },
+          { id: 's4', name: 'Manutenção (15–21 dias)', category: 'Manutenção', duration: 90, price: 120, online: true },
+          { id: 's5', name: 'Lash Lifting + Tintura', category: 'Lash Lifting', duration: 75, price: 140, online: true },
+          { id: 's6', name: 'Remoção Segura', category: 'Remoção', duration: 30, price: 50, online: false }
+        ],
+        clients: [
+          {
+            id: 'c1', name: 'Camila Oliveira', phone: '19991234567', birthday: '1996-12-15',
+            loyalty: 4, visits: 8, lastVisit: '2026-11-28',
+            mapping: { curl: 'CC', thickness: '0.07', lengths: '9-13mm', style: 'Gatinho', glue: 'Elite Master', retention: 'Ótima (21d) • Umidade 52%', allergy: 'Nenhuma', consentSigned: true }
+          },
+          {
+            id: 'c2', name: 'Mariana Costa', phone: '19998765432', birthday: '1994-05-22',
+            loyalty: 2, visits: 5, lastVisit: '2026-11-25',
+            mapping: { curl: 'D', thickness: '0.05', lengths: '8-12mm', style: 'Boneca', glue: 'Cherry Lash', retention: 'Boa (18d) • Umidade 55%', allergy: 'Sensibilidade leve a vapor', consentSigned: true }
+          },
+          {
+            id: 'c3', name: 'Beatriz Santos', phone: '19982341122', birthday: '1999-08-10',
+            loyalty: 5, visits: 11, lastVisit: '2026-12-01',
+            mapping: { curl: 'C', thickness: '0.15', lengths: '8-11mm', style: 'Natural', glue: 'Elite Master', retention: 'Excelente (24d)', allergy: 'Nenhuma', consentSigned: true }
+          },
+          {
+            id: 'c4', name: 'Juliana Mendes', phone: '19993457788', birthday: '1992-03-14',
+            loyalty: 1, visits: 2, lastVisit: '2026-12-10',
+            mapping: { curl: 'L', thickness: '0.07', lengths: '9-13mm', style: 'Fox Eyes', glue: 'Cherry Lash', retention: 'Primeira visita', allergy: 'Nenhuma', consentSigned: false }
+          }
+        ],
+        appointments: [
+          { id: 'a1', date: '2026-12-15', time: '09:00', clientId: 'c1', serviceId: 's1', price: 180, deposit: 50, duration: 120, status: 'concluido', notes: 'Aniversariante! Aplicar brinde hidratação labial.' },
+          { id: 'a2', date: '2026-12-15', time: '11:30', clientId: 'c2', serviceId: 's4', price: 120, deposit: 0, duration: 90, status: 'confirmado', notes: 'Manutenção 20 dias - manter estilo Boneca.' },
+          { id: 'a3', date: '2026-12-15', time: '13:15', clientId: '', serviceId: '', price: 0, deposit: 0, duration: 45, status: 'bloqueado', notes: 'Almoço / Descanso' },
+          { id: 'a4', date: '2026-12-15', time: '14:30', clientId: 'c3', serviceId: 's3', price: 220, deposit: 50, duration: 150, status: 'pendente', notes: 'Sinal Pix de R$ 50 pago. Aguardando confirmação.' },
+          { id: 'a5', date: '2026-12-15', time: '17:30', clientId: 'c4', serviceId: 's5', price: 140, deposit: 0, duration: 75, status: 'confirmado', notes: 'Assinar termo de consentimento na chegada.' },
+          { id: 'a5', date: '2026-12-16', time: '10:00', clientId: 'c2', serviceId: 's1', price: 180, duration: 120, status: 'confirmado', notes: '' },
+          { id: 'a6', date: '2026-12-17', time: '15:00', clientId: 'c1', serviceId: 's4', price: 120, duration: 90, status: 'pendente', notes: '' }
+        ],
+        transactions: [
+          { id: 't1', date: '2026-12-15', type: 'receita', category: 'Atendimento', description: 'Volume Brasileiro — Camila Oliveira', amount: 180, payment: 'Pix' },
+          { id: 't2', date: '2026-12-14', type: 'receita', category: 'Atendimento', description: 'Mega Volume — Larissa Souza', amount: 220, payment: 'Cartão Crédito' },
+          { id: 't3', date: '2026-12-14', type: 'despesa', category: 'Insumos', description: 'Reposicão Cola + Caixas Fio Y Nagaraku', amount: 285, payment: 'Pix' },
+          { id: 't4', date: '2026-12-12', type: 'receita', category: 'Atendimento', description: 'Manutenção — Beatriz Santos', amount: 120, payment: 'Pix' },
+          { id: 't5', date: '2026-12-10', type: 'despesa', category: 'Estrutura', description: 'Aluguel Sala Studio + Condomínio', amount: 1150, payment: 'Pix' },
+          { id: 't6', date: '2026-12-08', type: 'receita', category: 'Atendimento', description: 'Lash Lifting — Paula Lima', amount: 140, payment: 'Cartão Débito' },
+          { id: 't7', date: '2026-12-05', type: 'receita', category: 'Atendimento', description: 'Volume Brasileiro — Ana Clara', amount: 180, payment: 'Pix' },
+          { id: 't8', date: '2026-12-03', type: 'despesa', category: 'Marketing', description: 'Impulsionamento Instagram (Natal)', amount: 150, payment: 'Cartão Crédito' },
+          { id: 't9', date: '2026-11-28', type: 'receita', category: 'Atendimento', description: 'Fechamento Semana Novembro', amount: 1420, payment: 'Pix' },
+          { id: 't10', date: '2026-11-20', type: 'despesa', category: 'Insumos', description: 'Pad Gel + Escovinhas + Brumas', amount: 210, payment: 'Dinheiro' }
+        ]
+      };
+
+      let state = loadState();
+      let financeChartInstance = null;
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            const merged = Object.assign({}, DEFAULT_DATA, parsed);
+            if (!Array.isArray(merged.services)) merged.services = DEFAULT_DATA.services;
+            if (!Array.isArray(merged.clients)) merged.clients = DEFAULT_DATA.clients;
+            if (!Array.isArray(merged.appointments)) merged.appointments = DEFAULT_DATA.appointments;
+            if (!Array.isArray(merged.transactions)) merged.transactions = DEFAULT_DATA.transactions;
+            return merged;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function formatBRL(val) {
+        return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function formatDateShort(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        return parts[2] + '/' + parts[1];
+      }
+
+      function formatDateBR(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+
+      function parseDateBR(br) {
+        if (!br) return '';
+        const clean = br.trim();
+        const m = clean.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if (!m) return '';
+        const day = Number(m[1]), month = Number(m[2]), year = Number(m[3]);
+        if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1900 || year > 2100) return '';
+        const d = new Date(year, month - 1, day, 12, 0, 0);
+        if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) return '';
+        return `${m[3]}-${m[2]}-${m[1]}`;
+      }
+
+      function maskDateBR(val) {
+        const digits = val.replace(/\D/g, '').slice(0, 8);
+        if (digits.length <= 2) return digits;
+        if (digits.length <= 4) return digits.slice(0, 2) + '/' + digits.slice(2);
+        return digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4);
+      }
+
+      function maskTimeBR(val) {
+        const digits = val.replace(/\D/g, '').slice(0, 4);
+        if (digits.length <= 2) return digits;
+        return digits.slice(0, 2) + ':' + digits.slice(2);
+      }
+
+      function parseTimeBR(val) {
+        const m = (val || '').trim().match(/^(\d{2}):(\d{2})$/);
+        if (!m) return '';
+        const h = Number(m[1]), min = Number(m[2]);
+        if (h < 0 || h > 23 || min < 0 || min > 59) return '';
+        return `${m[1]}:${m[2]}`;
+      }
+
+      function formatWeekdayDateBR(iso) {
+        if (!iso) return '';
+        const d = new Date(iso + 'T12:00:00');
+        const weekdays = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+        return `${weekdays[d.getDay()]}, ${formatDateBR(iso)}`;
+      }
+
+      function getWeekDays(baseIso) {
+        const days = [];
+        const base = new Date((baseIso || TODAY_ISO) + 'T12:00:00');
+        const start = new Date(base);
+        start.setDate(base.getDate() - base.getDay());
+        const names = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(start);
+          d.setDate(start.getDate() + i);
+          const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          days.push({
+            iso,
+            dayName: names[d.getDay()],
+            dayNum: String(d.getDate()).padStart(2, '0'),
+            isToday: iso === TODAY_ISO
+          });
+        }
+        return days;
+      }
+
+      function getMonthGrid(ym) {
+        const [year, month] = ym.split('-').map(Number);
+        const firstDay = new Date(year, month - 1, 1, 12, 0, 0);
+        const lastDay = new Date(year, month, 0, 12, 0, 0);
+        const totalDays = lastDay.getDate();
+        const startOffset = firstDay.getDay();
+        const cells = [];
+        for (let i = 0; i < startOffset; i++) cells.push(null);
+        for (let d = 1; d <= totalDays; d++) {
+          const iso = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          cells.push({
+            iso,
+            dayNum: String(d).padStart(2, '0'),
+            isToday: iso === TODAY_ISO
+          });
+        }
+        return cells;
+      }
+
+      function formatMonthTitle(ym) {
+        const [y, m] = ym.split('-').map(Number);
+        const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+        return `${months[m - 1]} ${y}`;
+      }
+
+      function shiftMonth(ym, delta) {
+        const [y, m] = ym.split('-').map(Number);
+        const d = new Date(y, m - 1 + delta, 1, 12, 0, 0);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function getClient(id) {
+        return state.clients.find(c => c.id === id) || { name: 'Cliente avulsa', phone: '', birthday: '', loyalty: 0, mapping: {} };
+      }
+
+      function getService(id) {
+        return state.services.find(s => s.id === id) || { name: 'Procedimento', duration: 90, price: 0 };
+      }
+
+      function isBirthdayToday(client) {
+        if (!client || !client.birthday) return false;
+        return client.birthday.slice(5) === TODAY_ISO.slice(5);
+      }
+
+      function daysBetween(isoA, isoB) {
+        if (!isoA || !isoB) return 999;
+        const a = new Date(isoA + 'T12:00:00');
+        const b = new Date(isoB + 'T12:00:00');
+        if (isNaN(a.getTime()) || isNaN(b.getTime())) return 999;
+        return Math.round((b - a) / 86400000);
+      }
+
+      function getMaintenanceDueClients() {
+        return state.clients.filter(c => {
+          const d = daysBetween(c.lastVisit, TODAY_ISO);
+          return d >= 14 && d <= 25;
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Mensagem copiada!')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Mensagem copiada!'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function openModal(html) {
+        const backdrop = document.getElementById('modal-backdrop');
+        const container = document.getElementById('modal-container');
+        container.innerHTML = html;
+        backdrop.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.add('hidden');
+      }
+
+      document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+
+      // --- RENDERERS ---
+
+      function render() {
+        try {
+          updateNav();
+          if (state.activeTab !== 'financas' && financeChartInstance) {
+            financeChartInstance.destroy();
+            financeChartInstance = null;
+          }
+          const container = document.getElementById('app-content');
+          if (state.activeTab === 'agenda') renderAgenda(container);
+          else if (state.activeTab === 'financas') renderFinancas(container);
+          else if (state.activeTab === 'clientes') renderClientes(container);
+          else if (state.activeTab === 'servicos') renderServicos(container);
+          if (window.lucide) lucide.createIcons();
+        } catch (err) {
+          console.error(err);
+          showToast('Ocorreu um erro ao atualizar a tela');
+        }
+      }
+
+      function updateNav() {
+        const labels = {
+          agenda: { fab: 'Agendar', sub: 'Agenda & Lembretes' },
+          financas: { fab: 'Lançar', sub: 'Caixa, Lucro & Metas' },
+          clientes: { fab: 'Cliente', sub: 'Anamnese & Fidelidade' },
+          servicos: { fab: 'Serviço', sub: 'Catálogo do Studio' }
+        };
+        document.getElementById('fab-label').textContent = labels[state.activeTab].fab;
+        document.getElementById('header-subtitle').textContent = labels[state.activeTab].sub;
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === state.activeTab;
+          btn.classList.toggle('text-purple-400', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('bg-rosewood-50', active);
+          btn.classList.toggle('text-purple-300/50', !active);
+          btn.classList.toggle('font-medium', !active);
+        });
+      }
+
+      function renderAgenda(container) {
+        const week = getWeekDays(state.selectedDate || TODAY_ISO);
+        const dayApps = state.appointments
+          .filter(a => a.date === state.selectedDate)
+          .filter(a => state.agendaFilter === 'todos' ? true : a.status === state.agendaFilter)
+          .sort((a, b) => a.time.localeCompare(b.time));
+
+        const allDayApps = state.appointments.filter(a => a.date === state.selectedDate && a.status !== 'cancelado' && a.status !== 'bloqueado');
+        const expectedTotal = allDayApps.reduce((acc, a) => acc + Number(a.price || 0), 0);
+        const doneTotal = allDayApps.filter(a => a.status === 'concluido').reduce((acc, a) => acc + Number(a.price || 0), 0);
+
+        const bdayClients = state.clients.filter(isBirthdayToday);
+        const maintDue = getMaintenanceDueClients();
+
+        const statusMap = {
+          confirmado: { label: 'Confirmado', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+          pendente: { label: 'Pendente', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+          concluido: { label: 'Concluído', cls: 'bg-[#261D3B] text-purple-200 border border-purple-500/30 border-rosewood-200' },
+          cancelado: { label: 'Cancelado', cls: 'bg-[#211B33] text-purple-300/60 border-gray-200' },
+          bloqueado: { label: 'Bloqueado', cls: 'bg-slate-800 text-slate-300 border-slate-700' }
+        };
+
+        container.innerHTML = `
+          <!-- Calendar Card (Semana / Mês) -->
+          <div class="bg-[#161222] rounded-2xl p-3 shadow-xs border border-rosewood-100">
+            <div class="flex items-center justify-between mb-2.5 gap-2">
+              <div class="flex items-center gap-1.5">
+                ${state.agendaCalView === 'mes' ? `
+                  <button type="button" id="btn-prev-month" class="p-1 rounded-lg bg-[#1D172B] text-purple-200 hover:bg-purple-800/40" aria-label="Mês anterior">
+                    <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                  </button>
+                ` : ''}
+                <span class="text-xs font-semibold text-rosewood-900">${formatMonthTitle(state.agendaCalView === 'mes' ? (state.agendaCalMonth || '2026-12') : state.selectedDate.slice(0, 7))}</span>
+                ${state.agendaCalView === 'mes' ? `
+                  <button type="button" id="btn-next-month" class="p-1 rounded-lg bg-[#1D172B] text-purple-200 hover:bg-purple-800/40" aria-label="Próximo mês">
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                ` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-rosewood-500 font-medium">${allDayApps.length} horário(s)</span>
+                <button type="button" id="btn-toggle-cal-view" class="px-2.5 py-1 rounded-lg bg-[#261D3B] text-purple-200 border border-purple-500/30 text-[11px] font-semibold flex items-center gap-1 hover:bg-purple-700/40 transition">
+                  <i data-lucide="${state.agendaCalView === 'mes' ? 'calendar-range' : 'calendar'}" class="w-3 h-3"></i>
+                  <span>${state.agendaCalView === 'mes' ? 'Ver semana' : 'Ver mês'}</span>
+                </button>
+              </div>
+            </div>
+
+            ${state.agendaCalView === 'mes' ? `
+              <div class="grid grid-cols-7 gap-1 text-center mb-1">
+                ${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(dn => `<span class="text-[10px] font-semibold text-purple-300/60 py-0.5">${dn}</span>`).join('')}
+              </div>
+              <div class="grid grid-cols-7 gap-1">
+                ${getMonthGrid(state.agendaCalMonth || '2026-12').map(cell => {
+                  if (!cell) return '<div class="py-2"></div>';
+                  const count = state.appointments.filter(a => a.date === cell.iso && a.status !== 'cancelado' && a.status !== 'bloqueado').length;
+                  const sel = state.selectedDate === cell.iso;
+                  return `
+                    <button type="button" data-date="${cell.iso}" class="day-btn flex flex-col items-center py-1.5 rounded-xl transition ${sel ? 'bg-rosewood-600 text-white shadow-sm' : (cell.isToday ? 'bg-[#261D3B] text-purple-200 border border-purple-500/40' : 'bg-[#1D172B] text-rosewood-900 hover:bg-rosewood-100')}">
+                      <span class="text-xs font-bold leading-tight">${cell.dayNum}</span>
+                      <span class="w-1.5 h-1.5 rounded-full mt-0.5 ${count > 0 ? (sel ? 'bg-white' : 'bg-purple-400') : 'bg-transparent'}"></span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="grid grid-cols-7 gap-1.5">
+                ${week.map(d => {
+                  const count = state.appointments.filter(a => a.date === d.iso && a.status !== 'cancelado' && a.status !== 'bloqueado').length;
+                  const sel = state.selectedDate === d.iso;
+                  return `
+                    <button type="button" data-date="${d.iso}" class="day-btn flex flex-col items-center py-2 rounded-xl transition ${sel ? 'bg-rosewood-600 text-white shadow-sm' : 'bg-[#1D172B] text-rosewood-900 hover:bg-rosewood-100'}">
+                      <span class="text-[10px] ${sel ? 'text-purple-100' : 'text-purple-300/60'}">${d.dayName}</span>
+                      <span class="text-sm font-bold leading-tight mt-0.5">${d.dayNum}</span>
+                      <span class="w-1.5 h-1.5 rounded-full mt-1 ${count > 0 ? (sel ? 'bg-white' : 'bg-purple-400') : 'bg-transparent'}"></span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `}
+            <div class="mt-2.5 pt-2 border-t border-rosewood-100 flex items-center justify-between text-[11px]">
+              <span class="text-purple-300/60">Dia selecionado:</span>
+              <span class="font-semibold text-purple-200">${formatWeekdayDateBR(state.selectedDate)}</span>
+            </div>
+          </div>
+
+          <!-- Central de Lembretes do Studio (Aniversariantes + Manutenções) -->
+          ${(bdayClients.length > 0 || maintDue.length > 0) ? `
+            <div class="bg-gradient-to-r from-[#211738] to-[#191326] rounded-2xl p-3 border border-rosewood-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-rosewood-900 flex items-center gap-1.5">
+                  <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-purple-400"></i>
+                  Lembretes para Enviar
+                </span>
+                <span class="text-[10px] font-semibold text-purple-400">${bdayClients.length + maintDue.length} alerta(s)</span>
+              </div>
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                ${bdayClients.map(c => `
+                  <button type="button" data-waclient="${c.id}" data-watpl="aniversario" class="waclient-btn shrink-0 px-2.5 py-1.5 rounded-xl bg-[#161222] border border-pink-500/30 text-[11px] font-semibold text-pink-300 flex items-center gap-1 shadow-2xs hover:bg-purple-950/60">
+                    <span>🎂 ${c.name.split(' ')[0]}</span>
+                    <i data-lucide="message-circle" class="w-3 h-3"></i>
+                  </button>
+                `).join('')}
+                ${maintDue.map(c => `
+                  <button type="button" data-waclient="${c.id}" data-watpl="manutencao" class="waclient-btn shrink-0 px-2.5 py-1.5 rounded-xl bg-[#161222] border border-rosewood-200 text-[11px] font-semibold text-purple-300 flex items-center gap-1 shadow-2xs hover:bg-rosewood-50">
+                    <span>✨ Manutenção: ${c.name.split(' ')[0]} (${daysBetween(c.lastVisit, TODAY_ISO)}d)</span>
+                    <i data-lucide="message-circle" class="w-3 h-3"></i>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Day Summary -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-[#161222] rounded-2xl p-3 border border-rosewood-100 shadow-xs">
+              <p class="text-[11px] text-purple-300/60 font-medium">Previsto no Dia</p>
+              <p class="text-lg font-bold text-rosewood-900 mt-0.5">${formatBRL(expectedTotal)}</p>
+            </div>
+            <div class="bg-[#161222] rounded-2xl p-3 border border-rosewood-100 shadow-xs">
+              <p class="text-[11px] text-purple-300/60 font-medium">Já Recebido (Caixa)</p>
+              <p class="text-lg font-bold text-emerald-400 mt-0.5">${formatBRL(doneTotal)}</p>
+            </div>
+          </div>
+
+          <!-- Status Filter -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${[
+              { id: 'todos', label: 'Todos' },
+              { id: 'confirmado', label: 'Confirmados' },
+              { id: 'pendente', label: 'Pendentes' },
+              { id: 'concluido', label: 'Concluídos' }
+            ].map(f => `
+              <button type="button" data-afilter="${f.id}" class="afilter-btn px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${state.agendaFilter === f.id ? 'bg-purple-600 text-white' : 'bg-[#161222] text-purple-200/80 border border-rosewood-100'}">
+                ${f.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Appointments List -->
+          <div class="space-y-3">
+            ${dayApps.length === 0 ? `
+              <div class="bg-[#161222] rounded-2xl p-6 text-center border border-dashed border-rosewood-200">
+                <i data-lucide="calendar-off" class="w-8 h-8 text-rosewood-300 mx-auto mb-2"></i>
+                <p class="text-sm font-semibold text-rosewood-900">Nenhum horário encontrado</p>
+                <p class="text-xs text-purple-300/60 mt-1">Toque em "+ Agendar" para marcar uma cliente neste dia.</p>
+              </div>
+            ` : dayApps.map(app => {
+              if (app.status === 'bloqueado') {
+                return `
+                  <div class="bg-[#14111E] rounded-2xl p-3 border border-slate-700 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <div class="px-2.5 py-1.5 rounded-xl bg-slate-800/80 text-slate-200 text-center min-w-[60px]">
+                        <div class="text-sm font-bold leading-none">${app.time}</div>
+                        <div class="text-[10px] mt-0.5">${app.duration} min</div>
+                      </div>
+                      <div>
+                        <div class="flex items-center gap-1.5">
+                          <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400"></i>
+                          <h3 class="text-xs font-bold text-slate-200">Horário Bloqueado</h3>
+                        </div>
+                        <p class="text-[11px] text-slate-400">${app.notes || 'Indisponível na agenda'}</p>
+                      </div>
+                    </div>
+                    <button type="button" data-delblock="${app.id}" class="delblock-btn px-2.5 py-1.5 rounded-xl bg-[#161222] border border-slate-700 text-[11px] font-semibold text-slate-300 hover:text-rose-400">
+                      Liberar
+                    </button>
+                  </div>
+                `;
+              }
+              const client = getClient(app.clientId);
+              const service = getService(app.serviceId);
+              const st = statusMap[app.status] || statusMap.pendente;
+              const bday = isBirthdayToday(client);
+              const deposit = Number(app.deposit || 0);
+              const remaining = Math.max(0, Number(app.price || 0) - deposit);
+              return `
+                <div class="bg-[#161222] rounded-2xl p-3.5 border border-rosewood-100 shadow-xs space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <div class="px-2.5 py-1.5 rounded-xl bg-rosewood-50 text-purple-300 text-center min-w-[60px]">
+                        <div class="text-sm font-bold leading-none">${app.time}</div>
+                        <div class="text-[10px] text-rosewood-500 mt-0.5">${app.duration} min</div>
+                      </div>
+                      <div>
+                        <div class="flex items-center gap-1.5">
+                          <h3 class="text-sm font-bold text-rosewood-900">${client.name}</h3>
+                          ${bday ? '<span title="Aniversariante!" class="text-xs bg-pink-500/20 text-pink-300 px-1.5 py-0.5 rounded-full font-semibold">🎂 Hoje</span>' : ''}
+                        </div>
+                        <p class="text-xs text-purple-200/80 font-medium">${service.name}</p>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${st.cls}">${st.label}</span>
+                      <div class="text-sm font-bold text-rosewood-900 mt-1">${formatBRL(app.price)}</div>
+                      ${deposit > 0 ? `
+                        <div class="text-[10px] font-semibold text-emerald-400">Sinal: -${formatBRL(deposit)}</div>
+                        ${app.status !== 'concluido' && app.status !== 'cancelado'
+                          ? `<div class="inline-block mt-0.5 px-1.5 py-0.5 rounded-md bg-rosewood-100 text-rosewood-800 text-[10px] font-bold">Falta: ${formatBRL(remaining)}</div>`
+                          : ''}
+                      ` : ''}
+                    </div>
+                  </div>
+
+                  ${app.notes ? `<p class="text-[11px] text-purple-300/60 bg-[#1D172B] px-2.5 py-1.5 rounded-lg">${app.notes}</p>` : ''}
+
+                  <div class="flex items-center justify-between pt-1 border-t border-rosewood-50 gap-1.5">
+                    <button type="button" data-wa="${app.id}" class="wa-btn flex-1 py-1.5 px-2 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-emerald-100 transition">
+                      <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                      <span>WhatsApp</span>
+                    </button>
+                    ${app.status !== 'concluido' && app.status !== 'cancelado' ? `
+                      <button type="button" data-finish="${app.id}" class="finish-btn flex-1 py-1.5 px-2 rounded-xl bg-rosewood-600 text-white text-xs font-semibold flex items-center justify-center gap-1 hover:bg-rosewood-700 transition">
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <span>Concluir</span>
+                      </button>
+                    ` : ''}
+                    <button type="button" data-editapp="${app.id}" class="editapp-btn py-1.5 px-2.5 rounded-xl bg-[#211B33] text-purple-200/80 text-xs font-semibold hover:bg-gray-200 transition">
+                      <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        document.getElementById('btn-toggle-cal-view').addEventListener('click', () => {
+          state.agendaCalView = state.agendaCalView === 'mes' ? 'semana' : 'mes';
+          if (state.agendaCalView === 'mes') {
+            state.agendaCalMonth = state.selectedDate.slice(0, 7);
+          }
+          saveState();
+          render();
+        });
+        const prevM = document.getElementById('btn-prev-month');
+        const nextM = document.getElementById('btn-next-month');
+        if (prevM) prevM.addEventListener('click', () => {
+          state.agendaCalMonth = shiftMonth(state.agendaCalMonth || '2026-12', -1);
+          saveState();
+          render();
+        });
+        if (nextM) nextM.addEventListener('click', () => {
+          state.agendaCalMonth = shiftMonth(state.agendaCalMonth || '2026-12', 1);
+          saveState();
+          render();
+        });
+        container.querySelectorAll('.day-btn').forEach(b => {
+          b.addEventListener('click', () => { state.selectedDate = b.dataset.date; saveState(); render(); });
+        });
+        container.querySelectorAll('.afilter-btn').forEach(b => {
+          b.addEventListener('click', () => { state.agendaFilter = b.dataset.afilter; saveState(); render(); });
+        });
+        container.querySelectorAll('.wa-btn').forEach(b => {
+          b.addEventListener('click', () => openWhatsAppModal(b.dataset.wa));
+        });
+        container.querySelectorAll('.waclient-btn').forEach(b => {
+          b.addEventListener('click', () => openClientWhatsAppModal(b.dataset.waclient, b.dataset.watpl));
+        });
+        container.querySelectorAll('.delblock-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.appointments = state.appointments.filter(a => a.id !== b.dataset.delblock);
+            saveState();
+            showToast('Horário liberado na agenda!');
+            render();
+          });
+        });
+        container.querySelectorAll('.finish-btn').forEach(b => {
+          b.addEventListener('click', () => openFinishModal(b.dataset.finish));
+        });
+        container.querySelectorAll('.editapp-btn').forEach(b => {
+          b.addEventListener('click', () => openAppointmentModal(b.dataset.editapp));
+        });
+      }
+
+      function renderFinancas(container) {
+        const activeMonth = state.financeMonth || TODAY_ISO.slice(0, 7);
+        const periodPrefix = state.financePeriod === 'hoje' ? TODAY_ISO : (state.financePeriod === 'mes' ? activeMonth : '');
+        const periodTx = state.transactions.filter(t => periodPrefix ? t.date.startsWith(periodPrefix) : true);
+
+        const receitas = periodTx.filter(t => t.type === 'receita').reduce((s, t) => s + Number(t.amount), 0);
+        const despesas = periodTx.filter(t => t.type === 'despesa').reduce((s, t) => s + Number(t.amount), 0);
+        const lucro = receitas - despesas;
+        const margin = receitas > 0 ? Math.round((lucro / receitas) * 100) : 0;
+
+        // Monthly goal progress based on selected month
+        const monthRev = state.transactions
+          .filter(t => t.type === 'receita' && t.date.startsWith(activeMonth))
+          .reduce((s, t) => s + Number(t.amount), 0);
+        const goalPct = state.monthlyGoal > 0 ? Math.min(100, Math.round((monthRev / state.monthlyGoal) * 100)) : 0;
+
+        const filteredTx = periodTx
+          .filter(t => state.financeFilter === 'todos' ? true : t.type === state.financeFilter)
+          .sort((a, b) => b.date.localeCompare(a.date));
+
+        container.innerHTML = `
+          <!-- Period Selector -->
+          <div class="space-y-2">
+            <div class="flex bg-[#161222] p-1 rounded-xl border border-rosewood-100 shadow-xs">
+              ${[
+                { id: 'hoje', label: 'Hoje' },
+                { id: 'mes', label: 'Por Mês' },
+                { id: 'tudo', label: 'Geral' }
+              ].map(p => `
+                <button type="button" data-fperiod="${p.id}" class="fperiod-btn flex-1 py-1.5 rounded-lg text-xs font-semibold transition ${state.financePeriod === p.id ? 'bg-rosewood-600 text-white shadow-xs' : 'text-purple-300/60'}">
+                  ${p.label}
+                </button>
+              `).join('')}
+            </div>
+
+            ${state.financePeriod === 'mes' ? `
+              <div class="bg-[#161222] rounded-2xl p-2.5 border border-rosewood-100 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <button type="button" id="btn-fin-prev-month" class="p-1.5 rounded-lg bg-[#1D172B] text-purple-200 hover:bg-purple-800/40" aria-label="Mês anterior">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" id="btn-fin-toggle-picker" class="px-3 py-1 rounded-lg bg-[#261D3B] text-purple-100 border border-purple-500/30 flex items-center gap-1.5 text-xs font-bold hover:bg-purple-800/40">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span>${formatMonthTitle(activeMonth)}</span>
+                    <i data-lucide="${state.financeMonthPickerOpen ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5 text-purple-300"></i>
+                  </button>
+                  <button type="button" id="btn-fin-next-month" class="p-1.5 rounded-lg bg-[#1D172B] text-purple-200 hover:bg-purple-800/40" aria-label="Próximo mês">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                ${state.financeMonthPickerOpen ? `
+                  <div class="pt-2 border-t border-rosewood-100 space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                      <button type="button" id="btn-fin-prev-year" class="px-2 py-1 rounded-lg bg-[#1D172B] text-xs text-purple-200">‹ Ano</button>
+                      <span class="text-xs font-bold text-purple-200">${state.financePickerYear || Number(activeMonth.slice(0, 4))}</span>
+                      <button type="button" id="btn-fin-next-year" class="px-2 py-1 rounded-lg bg-[#1D172B] text-xs text-purple-200">Ano ›</button>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                      ${['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'].map((mn, idx) => {
+                        const yr = state.financePickerYear || Number(activeMonth.slice(0, 4));
+                        const ymVal = `${yr}-${String(idx + 1).padStart(2, '0')}`;
+                        const isSel = ymVal === activeMonth;
+                        const hasTx = state.transactions.some(t => t.date.startsWith(ymVal));
+                        return `
+                          <button type="button" data-pickym="${ymVal}" class="fin-ym-btn py-2 rounded-xl text-xs font-semibold flex flex-col items-center transition ${isSel ? 'bg-rosewood-600 text-white shadow-sm' : 'bg-[#1D172B] text-purple-100 hover:bg-purple-800/40'}">
+                            <span>${mn}</span>
+                            <span class="w-1.5 h-1.5 rounded-full mt-0.5 ${hasTx ? (isSel ? 'bg-white' : 'bg-purple-400') : 'bg-transparent'}"></span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-[#161222] rounded-2xl p-3 border border-rosewood-100 shadow-xs">
+              <p class="text-[10px] text-purple-300/60 font-medium">Receitas</p>
+              <p class="text-sm font-bold text-emerald-400 mt-0.5">${formatBRL(receitas)}</p>
+            </div>
+            <div class="bg-[#161222] rounded-2xl p-3 border border-rosewood-100 shadow-xs">
+              <p class="text-[10px] text-purple-300/60 font-medium">Despesas</p>
+              <p class="text-sm font-bold text-rose-400 mt-0.5">${formatBRL(despesas)}</p>
+            </div>
+            <div class="bg-[#161222] rounded-2xl p-3 border border-rosewood-100 shadow-xs">
+              <p class="text-[10px] text-purple-300/60 font-medium">Lucro (${margin}%)</p>
+              <p class="text-sm font-bold ${lucro >= 0 ? 'text-rosewood-900' : 'text-rose-400'} mt-0.5">${formatBRL(lucro)}</p>
+            </div>
+          </div>
+
+          <!-- Export Accounting PDF Button -->
+          <button type="button" id="btn-open-pdf-modal" class="w-full py-2.5 px-3.5 rounded-2xl bg-[#261D3B] hover:bg-purple-800/50 border border-purple-500/40 text-purple-100 text-xs font-bold flex items-center justify-between transition shadow-xs">
+            <span class="flex items-center gap-2">
+              <i data-lucide="file-text" class="w-4 h-4 text-purple-400"></i>
+              <span>Gerar Relatório Mensal em PDF (Contabilidade)</span>
+            </span>
+            <i data-lucide="download" class="w-4 h-4 text-purple-300"></i>
+          </button>
+
+          <!-- Glue Validity Alert -->
+          ${(() => {
+            const glueDays = daysBetween(state.glueOpenedDate, TODAY_ISO);
+            const expired = glueDays >= 30;
+            return `
+              <div class="bg-[#161222] rounded-2xl p-3 border ${expired ? 'border-amber-500/40 bg-amber-500/150/10' : 'border-rosewood-100'} shadow-xs flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl flex items-center justify-center ${expired ? 'bg-amber-500/20 text-amber-300' : 'bg-[#261D3B] text-purple-200 border border-purple-500/30'}">
+                    <i data-lucide="droplet" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-rosewood-900">Cola em uso: ${glueDays} dia(s)</p>
+                    <p class="text-[10px] text-purple-300/60">${expired ? 'Recomendado trocar (30+ dias aberta)' : 'Aberta em ' + formatDateBR(state.glueOpenedDate)}</p>
+                  </div>
+                </div>
+                <button type="button" id="btn-reset-glue" class="px-2.5 py-1.5 rounded-xl bg-[#261D3B] text-purple-200 border border-purple-500/30 text-[11px] font-semibold hover:bg-rosewood-200">
+                  Abri nova hoje
+                </button>
+              </div>
+            `;
+          })()}
+
+          <!-- Monthly Goal -->
+          <div class="bg-[#161222] rounded-2xl p-3.5 border border-rosewood-100 shadow-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <div>
+                <span class="text-xs font-bold text-rosewood-900">Meta de Faturamento (${formatMonthTitle(activeMonth)})</span>
+                <p class="text-[11px] text-purple-300/60">${formatBRL(monthRev)} de ${formatBRL(state.monthlyGoal)}</p>
+              </div>
+              <button type="button" id="btn-edit-goal" class="text-xs font-semibold text-purple-400 hover:underline">Editar meta</button>
+            </div>
+            <div class="w-full h-2.5 bg-rosewood-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-rosewood-500 to-rosewood-700 rounded-full transition-all" style="width: ${goalPct}%"></div>
+            </div>
+            <div class="text-right text-[10px] font-semibold text-purple-400 mt-1">${goalPct}% atingido</div>
+          </div>
+
+          <!-- Chart -->
+          <div class="bg-[#161222] rounded-2xl p-3.5 border border-rosewood-100 shadow-xs">
+            <h3 class="text-xs font-bold text-rosewood-900 mb-2">Entradas vs. Saídas</h3>
+            <div class="relative h-48">
+              <canvas id="finance-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Transactions List -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-rosewood-900">Lançamentos (${filteredTx.length})</h3>
+              <div class="flex gap-1">
+                ${[
+                  { id: 'todos', label: 'Todos' },
+                  { id: 'receita', label: 'Entradas' },
+                  { id: 'despesa', label: 'Saídas' }
+                ].map(f => `
+                  <button type="button" data-ffilter="${f.id}" class="ffilter-btn px-2.5 py-1 rounded-full text-[11px] font-medium ${state.financeFilter === f.id ? 'bg-purple-600 text-white' : 'bg-[#161222] text-purple-300/60 border border-rosewood-100'}">
+                    ${f.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${filteredTx.map(t => `
+              <div class="bg-[#161222] rounded-2xl p-3 border border-rosewood-100 shadow-xs flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${t.type === 'receita' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">
+                    <i data-lucide="${t.type === 'receita' ? 'arrow-down-left' : 'arrow-up-right'}" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-rosewood-900 truncate">${t.description}</p>
+                    <p class="text-[10px] text-purple-300/60">${formatDateBR(t.date)} • ${t.category} • ${t.payment}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs font-bold ${t.type === 'receita' ? 'text-emerald-400' : 'text-rose-400'}">
+                    ${t.type === 'receita' ? '+' : '-'}${formatBRL(t.amount)}
+                  </span>
+                  <button type="button" data-deltx="${t.id}" class="deltx-btn text-purple-300/40 hover:text-rose-500 p-1">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        container.querySelectorAll('.fperiod-btn').forEach(b => {
+          b.addEventListener('click', () => { state.financePeriod = b.dataset.fperiod; saveState(); render(); });
+        });
+        const fPrev = document.getElementById('btn-fin-prev-month');
+        const fNext = document.getElementById('btn-fin-next-month');
+        const fToggle = document.getElementById('btn-fin-toggle-picker');
+        if (fToggle) fToggle.addEventListener('click', () => {
+          state.financeMonthPickerOpen = !state.financeMonthPickerOpen;
+          if (state.financeMonthPickerOpen) state.financePickerYear = Number(activeMonth.slice(0, 4));
+          saveState();
+          render();
+        });
+        const fPrevY = document.getElementById('btn-fin-prev-year');
+        const fNextY = document.getElementById('btn-fin-next-year');
+        if (fPrevY) fPrevY.addEventListener('click', () => { state.financePickerYear = (state.financePickerYear || 2026) - 1; saveState(); render(); });
+        if (fNextY) fNextY.addEventListener('click', () => { state.financePickerYear = (state.financePickerYear || 2026) + 1; saveState(); render(); });
+        container.querySelectorAll('.fin-ym-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.financeMonth = b.dataset.pickym;
+            state.financeMonthPickerOpen = false;
+            saveState();
+            render();
+          });
+        });
+        if (fPrev) fPrev.addEventListener('click', () => {
+          state.financeMonth = shiftMonth(activeMonth, -1);
+          state.financePickerYear = Number(state.financeMonth.slice(0, 4));
+          saveState();
+          render();
+        });
+        if (fNext) fNext.addEventListener('click', () => {
+          state.financeMonth = shiftMonth(activeMonth, 1);
+          state.financePickerYear = Number(state.financeMonth.slice(0, 4));
+          saveState();
+          render();
+        });
+        container.querySelectorAll('.ffilter-btn').forEach(b => {
+          b.addEventListener('click', () => { state.financeFilter = b.dataset.ffilter; saveState(); render(); });
+        });
+        document.getElementById('btn-open-pdf-modal').addEventListener('click', openAccountingPdfModal);
+        document.getElementById('btn-edit-goal').addEventListener('click', openGoalModal);
+        document.getElementById('btn-reset-glue').addEventListener('click', () => {
+          state.glueOpenedDate = TODAY_ISO;
+          saveState();
+          showToast('Data da nova cola registrada!');
+          render();
+        });
+        container.querySelectorAll('.deltx-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.transactions = state.transactions.filter(t => t.id !== b.dataset.deltx);
+            saveState();
+            showToast('Lançamento removido');
+            render();
+          });
+        });
+
+        renderFinanceChart(receitas, despesas);
+      }
+
+      function renderFinanceChart(receitas, despesas) {
+        const ctx = document.getElementById('finance-chart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        if (financeChartInstance) {
+          financeChartInstance.destroy();
+        }
+        financeChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Receitas', 'Despesas', 'Lucro Líquido'],
+            datasets: [{
+              data: [receitas, despesas, Math.max(0, receitas - despesas)],
+              backgroundColor: ['#34D399', '#FB7185', '#A855F7'],
+              borderRadius: 10,
+              barThickness: 36
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#2B233D' },
+                ticks: { color: '#A69EC0', font: { size: 10 }, callback: v => 'R$ ' + v }
+              },
+              x: { grid: { display: false }, ticks: { color: '#E9D5FF', font: { size: 11, weight: '600' } } }
+            }
+          }
+        });
+      }
+
+      function renderClientes(container) {
+        container.innerHTML = `
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-purple-300/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="client-search" type="text" placeholder="Buscar cliente por nome ou telefone..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#161222] border border-rosewood-100 text-xs focus:outline-none focus:ring-2 focus:ring-rosewood-300" />
+          </div>
+          <div id="client-list" class="space-y-2.5"></div>
+        `;
+
+        const listEl = document.getElementById('client-list');
+        const input = document.getElementById('client-search');
+
+        function renderClientRows(query) {
+          const q = (query || '').toLowerCase().trim();
+          const filtered = state.clients.filter(c => c.name.toLowerCase().includes(q) || (c.phone || '').includes(q));
+          if (filtered.length === 0) {
+            listEl.innerHTML = `
+              <div class="bg-[#161222] rounded-2xl p-6 text-center border border-dashed border-rosewood-200">
+                <p class="text-xs font-semibold text-purple-200">Nenhuma cliente encontrada</p>
+              </div>
+            `;
+            return;
+          }
+          listEl.innerHTML = filtered.map(c => {
+            const initials = (c.name || 'C').split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase();
+            const loyaltyCount = Math.min(5, c.loyalty || 0);
+            const daysLast = daysBetween(c.lastVisit, TODAY_ISO);
+            const maintAlert = daysLast >= 14 && daysLast <= 25;
+            return `
+              <div data-clientid="${c.id}" class="client-card bg-[#161222] rounded-2xl p-3.5 border border-rosewood-100 shadow-xs cursor-pointer hover:border-rosewood-300 transition">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-full bg-[#261D3B] text-purple-200 border border-purple-500/30 font-bold text-sm flex items-center justify-center shrink-0">
+                      ${esc(initials)}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <h3 class="text-sm font-bold text-rosewood-900">${esc(c.name)}</h3>
+                        ${isBirthdayToday(c) ? '<span class="text-xs">🎂</span>' : ''}
+                        ${maintAlert ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">Manutenção (${daysLast}d)</span>` : ''}
+                      </div>
+                      <p class="text-[11px] text-purple-300/60 truncate">Mapping: ${esc(c.mapping?.style || '-')} • Curvatura ${esc(c.mapping?.curl || '-')}</p>
+                      <div class="flex items-center gap-1 mt-1.5">
+                        ${[1,2,3,4,5].map(i => `
+                          <span class="w-4 h-4 rounded-full text-[9px] flex items-center justify-center font-bold ${i <= loyaltyCount ? 'bg-rosewood-600 text-white' : 'bg-rosewood-100 text-rosewood-400'}">★</span>
+                        `).join('')}
+                        <span class="text-[10px] text-purple-400 font-semibold ml-1">${loyaltyCount}/5</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-cwa="${c.id}" class="cwa-btn w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center hover:bg-emerald-500/30" title="WhatsApp">
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </button>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-purple-300/50"></i>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('.cwa-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const cid = btn.dataset.cwa;
+              const c = getClient(cid);
+              openClientWhatsAppModal(cid, isBirthdayToday(c) ? 'aniversario' : 'manutencao');
+            });
+          });
+          listEl.querySelectorAll('.client-card').forEach(card => {
+            card.addEventListener('click', () => openClientDetailModal(card.dataset.clientid));
+          });
+          if (window.lucide) lucide.createIcons();
+        }
+
+        renderClientRows('');
+        input.addEventListener('input', () => renderClientRows(input.value));
+      }
+
+      function renderServicos(container) {
+        container.innerHTML = `
+          <div class="bg-gradient-to-r from-rosewood-600 to-rosewood-800 rounded-2xl p-4 text-white shadow-sm">
+            <h3 class="text-sm font-bold">Tabela de Procedimentos do Studio</h3>
+            <p class="text-[11px] text-rosewood-100 mt-0.5">Cadastre seus serviços, durações e valores para agilizar seus agendamentos e lançamentos no caixa.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            ${state.services.map(s => `
+              <div class="bg-[#161222] rounded-2xl p-3.5 border border-rosewood-100 shadow-xs flex items-center justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 class="text-sm font-bold text-rosewood-900">${s.name}</h4>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-rosewood-50 text-purple-400 font-semibold">${s.category}</span>
+                  </div>
+                  <p class="text-xs text-purple-300/60 mt-1">${s.duration} min • <strong class="text-rosewood-900">${formatBRL(s.price)}</strong></p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-togglesvc="${s.id}" class="togglesvc-btn px-2.5 py-1 rounded-full text-[10px] font-semibold ${s.online ? 'bg-emerald-500/15 text-emerald-300' : 'bg-[#211B33] text-purple-300/60'}">
+                    ${s.online ? 'Ativo' : 'Pausado'}
+                  </button>
+                  <button type="button" data-delsvc="${s.id}" class="delsvc-btn text-purple-300/40 hover:text-rose-500 p-1">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        container.querySelectorAll('.togglesvc-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const svc = state.services.find(s => s.id === b.dataset.togglesvc);
+            if (svc) { svc.online = !svc.online; saveState(); render(); }
+          });
+        });
+        container.querySelectorAll('.delsvc-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.services = state.services.filter(s => s.id !== b.dataset.delsvc);
+            saveState();
+            showToast('Serviço removido');
+            render();
+          });
+        });
+      }
+
+      // --- MODALS ---
+
+      function openClientWhatsAppModal(clientId, defaultTpl = 'manutencao') {
+        const client = getClient(clientId);
+        const firstName = client.name.split(' ')[0];
+        const templates = {
+          manutencao: `Oi ${firstName}! ✨ Já faz alguns dias do seu último procedimento aqui no Studio Ana Manoel. Vamos agendar sua manutenção para manter os cílios lindos e cheios? 💕`,
+          aniversario: `Parabéns, ${firstName}! 🎂✨ Hoje o dia é todo seu! Como presente do Studio Ana Manoel, você ganhou *15% OFF* ou hidratação labial no seu próximo atendimento este mês. Vamos agendar? 💖`,
+          reativacao: `Oi ${firstName}, tudo bem? 💖 Faz um tempinho que não nos vemos no studio! Estou com horários especiais essa semana se quiser renovar o olhar. Posso te mandar os horários? ✨`,
+          sinal: `Oi ${firstName}! 💕 Para confirmar a reserva do seu horário no Studio Ana Manoel, pedimos um sinal de R$ 50,00 via Pix (abatido no valor total do atendimento). Qualquer dúvida me avise! ✨`
+        };
+        const labels = {
+          manutencao: 'Manutenção',
+          aniversario: 'Aniversário',
+          reativacao: 'Reativação',
+          sinal: 'Sinal Pix'
+        };
+        renderWhatsAppModalUI(firstName, client.phone, templates, labels, defaultTpl);
+      }
+
+      function openWhatsAppModal(appId) {
+        const app = state.appointments.find(a => a.id === appId);
+        if (!app) return;
+        const client = getClient(app.clientId);
+        const service = getService(app.serviceId);
+        const firstName = client.name.split(' ')[0];
+
+        const templates = {
+          confirmacao: `Olá ${firstName}! 💖 Passando para confirmar seu horário de *${service.name}* no Studio Ana Manoel em *${formatDateBR(app.date)}* às *${app.time}*. Lembrete: venha sem rímel/maquiagem nos olhos e sem lentes de contato. Podemos confirmar? ✨`,
+          manutencao: `Oi ${firstName}! ✨ Passando para lembrar da sua manutenção de *${service.name}* para manter a retenção perfeita. Quer que eu já reserve seu próximo horário? 💕`,
+          cuidados: `Oi ${firstName}! ✨ Obrigada pelo atendimento hoje! Lembrete de cuidados: evite molhar os cílios nas primeiras 24h, não use demaquilante bifásico e escove suavemente com a escovinha. Qualquer dúvida estou aqui! 💕`,
+          aniversario: `Parabéns, ${firstName}! 🎂✨ Hoje o dia é todo seu! Como presente do Studio Ana Manoel, você ganhou *15% OFF* ou hidratação labial no seu próximo atendimento este mês. Vamos agendar? 💖`,
+          sinal: `Oi ${firstName}! 💕 Para garantir seu horário de *${service.name}* (${formatDateBR(app.date)} às ${app.time}), pedimos um sinal via Pix que já fica abatido do valor total. Posso te enviar a chave? ✨`
+        };
+        const labels = {
+          confirmacao: 'Confirmação + Pré',
+          manutencao: 'Manutenção',
+          cuidados: 'Pós-Lash',
+          aniversario: 'Aniversário',
+          sinal: 'Sinal Pix'
+        };
+        renderWhatsAppModalUI(firstName, client.phone, templates, labels, 'confirmacao');
+      }
+
+      function renderWhatsAppModalUI(firstName, phone, templates, labels, activeKey) {
+
+        const phoneClean = (phone || '').replace(/\D/g, '');
+        const initialText = templates[activeKey] || Object.values(templates)[0];
+
+        openModal(`
+          <div class="p-4 border-b border-rosewood-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rosewood-900">Mensagem WhatsApp — ${firstName}</h3>
+            <button type="button" id="close-modal-x" class="p-1 text-purple-300/50 hover:text-purple-200/80"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <div class="p-4 space-y-3 overflow-y-auto">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              ${Object.keys(templates).map(k => `
+                <button type="button" data-tpl="${k}" class="tpl-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold ${k === activeKey ? 'bg-rosewood-600 text-white' : 'bg-[#211B33] text-purple-200/80'}">${labels[k]}</button>
+              `).join('')}
+            </div>
+            <textarea id="wa-textarea" rows="4" class="w-full p-3 rounded-2xl border border-rosewood-200 text-xs text-rosewood-900 focus:outline-none focus:ring-2 focus:ring-rosewood-300">${initialText}</textarea>
+            <div class="flex gap-2">
+              <button type="button" id="btn-copy-wa" class="flex-1 py-2.5 rounded-xl bg-[#261D3B] text-purple-200 border border-purple-500/30 text-xs font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="copy" class="w-4 h-4"></i> Copiar
+              </button>
+              <a id="btn-open-wa" href="https://wa.me/55${phoneClean}?text=${encodeURIComponent(initialText)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="send" class="w-4 h-4"></i> Abrir WhatsApp
+              </a>
+            </div>
+          </div>
+        `);
+
+        document.getElementById('close-modal-x').addEventListener('click', closeModal);
+        const ta = document.getElementById('wa-textarea');
+        const link = document.getElementById('btn-open-wa');
+
+        document.querySelectorAll('.tpl-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ta.value = templates[btn.dataset.tpl];
+            link.href = `https://wa.me/55${phoneClean}?text=${encodeURIComponent(ta.value)}`;
+            document.querySelectorAll('.tpl-btn').forEach(b => {
+              b.className = b === btn
+                ? 'tpl-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rosewood-600 text-white'
+                : 'tpl-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#211B33] text-purple-200/80';
+            });
+          });
+        });
+
+        ta.addEventListener('input', () => {
+          link.href = `https://wa.me/55${phoneClean}?text=${encodeURIComponent(ta.value)}`;
+        });
+
+        document.getElementById('btn-copy-wa').addEventListener('click', () => copyText(ta.value));
+      }
+
+      function openFinishModal(appId) {
+        const app = state.appointments.find(a => a.id === appId);
+        if (!app) return;
+        const client = getClient(app.clientId);
+        const service = getService(app.serviceId);
+        const deposit = Number(app.deposit || 0);
+        const remaining = Math.max(0, Number(app.price) - deposit);
+
+        openModal(`
+          <div class="p-4 border-b border-rosewood-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rosewood-900">Concluir &amp; Lançar no Caixa</h3>
+            <button type="button" id="close-modal-x" class="p-1 text-purple-300/50"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="bg-rosewood-50 rounded-2xl p-3 text-xs space-y-0.5">
+              <p class="font-bold text-rosewood-900">${client.name} — ${service.name}</p>
+              <p class="text-purple-200/80">Total: ${formatBRL(app.price)} ${deposit > 0 ? `• Sinal pago: <span class="text-emerald-300 font-semibold">${formatBRL(deposit)}</span>` : ''}</p>
+              <p class="text-purple-300 font-bold">A receber agora: ${formatBRL(remaining)}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Forma de Pagamento</label>
+                <select id="finish-payment" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs bg-[#161222]">
+                  <option value="Pix">Pix</option>
+                  <option value="Cartão Crédito">Cartão Crédito</option>
+                  <option value="Cartão Débito">Cartão Débito</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Taxa Maquininha (%)</label>
+                <input id="finish-fee" type="number" step="0.1" value="0" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+            </div>
+            <p id="finish-net-preview" class="text-[11px] font-semibold text-emerald-300">Valor líquido no caixa: ${formatBRL(remaining)}</p>
+            <label class="flex items-center gap-2 text-xs text-purple-100">
+              <input id="finish-loyalty" type="checkbox" checked class="rounded text-purple-400" />
+              <span>Adicionar +1 carimbo no Cartão Fidelidade</span>
+            </label>
+            <button type="button" id="btn-confirm-finish" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700">
+              Confirmar Recebimento (${formatBRL(remaining)})
+            </button>
+          </div>
+        `);
+
+        const paySel = document.getElementById('finish-payment');
+        const feeIn = document.getElementById('finish-fee');
+        const netPrev = document.getElementById('finish-net-preview');
+        const btnConf = document.getElementById('btn-confirm-finish');
+
+        function updateNet() {
+          const feePct = Math.max(0, Number(feeIn.value || 0));
+          const net = remaining * (1 - feePct / 100);
+          netPrev.textContent = `Valor líquido no caixa: ${formatBRL(net)}`;
+          btnConf.textContent = `Confirmar Recebimento (${formatBRL(net)})`;
+        }
+
+        paySel.addEventListener('change', () => {
+          if (paySel.value === 'Cartão Crédito') feeIn.value = '3.5';
+          else if (paySel.value === 'Cartão Débito') feeIn.value = '1.5';
+          else feeIn.value = '0';
+          updateNet();
+        });
+        feeIn.addEventListener('input', updateNet);
+
+        document.getElementById('close-modal-x').addEventListener('click', closeModal);
+        btnConf.addEventListener('click', () => {
+          const payment = paySel.value;
+          const feePct = Math.max(0, Number(feeIn.value || 0));
+          const netAmount = Number((remaining * (1 - feePct / 100)).toFixed(2));
+          const addLoyalty = document.getElementById('finish-loyalty').checked;
+          app.status = 'concluido';
+          state.transactions.unshift({
+            id: 't' + Date.now(),
+            date: app.date,
+            type: 'receita',
+            category: 'Atendimento',
+            description: `${service.name} — ${client.name}${feePct > 0 ? ` (líq. -${feePct}%)` : ''}`,
+            amount: netAmount,
+            payment
+          });
+          if (addLoyalty) {
+            const c = state.clients.find(x => x.id === app.clientId);
+            if (c) {
+              c.loyalty = (c.loyalty || 0) >= 5 ? 1 : (c.loyalty || 0) + 1;
+              c.visits = (c.visits || 0) + 1;
+              c.lastVisit = app.date;
+            }
+          }
+          saveState();
+          closeModal();
+          showToast('Atendimento concluído e lançado no caixa!');
+          render();
+        });
+      }
+
+      function openAppointmentModal(editId) {
+        if (!state.clients.length) { showToast('Cadastre uma cliente primeiro!'); return; }
+        if (!state.services.length) { showToast('Cadastre um serviço primeiro!'); return; }
+        const existing = editId ? state.appointments.find(a => a.id === editId) : null;
+        const firstClient = state.clients[0]?.id || '';
+        const firstService = state.services[0];
+
+        openModal(`
+          <div class="p-4 border-b border-rosewood-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rosewood-900">${existing ? 'Editar Agendamento' : 'Novo Agendamento'}</h3>
+            <button type="button" id="close-modal-x" class="p-1 text-purple-300/50"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <form id="app-form" class="p-4 space-y-3 overflow-y-auto">
+            <div>
+              <label class="block text-xs font-semibold text-purple-100 mb-1">Cliente</label>
+              <select id="af-client" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs bg-[#161222]">
+                ${state.clients.map(c => `<option value="${c.id}" ${(existing?.clientId || firstClient) === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-purple-100 mb-1">Procedimento</label>
+              <select id="af-service" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs bg-[#161222]">
+                ${state.services.map(s => `<option value="${s.id}" data-price="${s.price}" data-dur="${s.duration}" ${(existing?.serviceId || firstService?.id) === s.id ? 'selected' : ''}>${s.name} (${formatBRL(s.price)})</option>`).join('')}
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Data</label>
+                <input id="af-date" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" value="${formatDateBR(existing?.date || state.selectedDate)}" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Horário (24h)</label>
+                <input id="af-time" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${existing?.time || '10:00'}" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Valor (R$)</label>
+                <input id="af-price" type="number" step="0.01" value="${existing?.price ?? firstService?.price ?? 150}" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Sinal Pix (R$)</label>
+                <input id="af-deposit" type="number" step="0.01" value="${existing?.deposit ?? 0}" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Status</label>
+                <select id="af-status" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs bg-[#161222]">
+                  <option value="confirmado" ${existing?.status === 'confirmado' ? 'selected' : ''}>Confirmado</option>
+                  <option value="pendente" ${(!existing || existing?.status === 'pendente') ? 'selected' : ''}>Pendente</option>
+                  <option value="concluido" ${existing?.status === 'concluido' ? 'selected' : ''}>Concluído</option>
+                  <option value="cancelado" ${existing?.status === 'cancelado' ? 'selected' : ''}>Cancelado</option>
+                </select>
+              </div>
+            </div>
+            <div id="af-remaining-box" class="px-3 py-2 rounded-xl bg-rosewood-50 border border-rosewood-100 text-xs font-semibold text-rosewood-800 flex items-center justify-between">
+              <span>Restante a pagar no final:</span>
+              <span id="af-remaining-val" class="font-bold text-rosewood-900">${formatBRL(Math.max(0, (existing?.price ?? firstService?.price ?? 150) - (existing?.deposit ?? 0)))}</span>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-purple-100 mb-1">Observações / Mapping</label>
+              <input id="af-notes" type="text" value="${existing?.notes || ''}" placeholder="Ex: Manutenção 15 dias, curvatura D..." class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+            </div>
+            <div class="flex gap-2 pt-1">
+              ${existing ? `<button type="button" id="btn-del-app" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold">Excluir</button>` : ''}
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rosewood-600 text-white text-xs font-bold">Salvar Agendamento</button>
+            </div>
+          </form>
+        `);
+
+        document.getElementById('close-modal-x').addEventListener('click', closeModal);
+        function updateFormRemaining() {
+          const p = Number(document.getElementById('af-price').value || 0);
+          const d = Number(document.getElementById('af-deposit').value || 0);
+          document.getElementById('af-remaining-val').textContent = formatBRL(Math.max(0, p - d));
+        }
+        document.getElementById('af-price').addEventListener('input', updateFormRemaining);
+        document.getElementById('af-deposit').addEventListener('input', updateFormRemaining);
+        document.getElementById('af-service').addEventListener('change', (e) => {
+          const opt = e.target.selectedOptions[0];
+          if (opt) {
+            document.getElementById('af-price').value = opt.dataset.price;
+            updateFormRemaining();
+          }
+        });
+
+        if (existing) {
+          document.getElementById('btn-del-app').addEventListener('click', () => {
+            state.appointments = state.appointments.filter(a => a.id !== existing.id);
+            saveState();
+            closeModal();
+            showToast('Agendamento excluído');
+            render();
+          });
+        }
+
+        const afDateIn = document.getElementById('af-date');
+        const afTimeIn = document.getElementById('af-time');
+        afDateIn.addEventListener('input', () => { afDateIn.value = maskDateBR(afDateIn.value); });
+        afTimeIn.addEventListener('input', () => { afTimeIn.value = maskTimeBR(afTimeIn.value); });
+
+        document.getElementById('app-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const dateIso = parseDateBR(afDateIn.value);
+          const time24 = parseTimeBR(afTimeIn.value);
+          if (!dateIso) { showToast('Use o formato DD/MM/AAAA na data'); return; }
+          if (!time24) { showToast('Use o formato HH:MM (24h) no horário'); return; }
+          const svc = getService(document.getElementById('af-service').value);
+          const payload = {
+            id: existing ? existing.id : 'a' + Date.now(),
+            clientId: document.getElementById('af-client').value,
+            serviceId: svc.id,
+            date: dateIso,
+            time: time24,
+            price: Number(document.getElementById('af-price').value),
+            deposit: Number(document.getElementById('af-deposit').value || 0),
+            duration: svc.duration || 90,
+            status: document.getElementById('af-status').value,
+            notes: document.getElementById('af-notes').value.trim()
+          };
+          if (existing) {
+            Object.assign(existing, payload);
+          } else {
+            state.appointments.push(payload);
+            state.selectedDate = payload.date;
+          }
+          saveState();
+          closeModal();
+          showToast(existing ? 'Agendamento atualizado!' : 'Horário agendado!');
+          render();
+        });
+      }
+
+      function openTransactionModal() {
+        openModal(`
+          <div class="p-4 border-b border-rosewood-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rosewood-900">Novo Lançamento Financeiro</h3>
+            <button type="button" id="close-modal-x" class="p-1 text-purple-300/50"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <form id="tx-form" class="p-4 space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="tx-type" value="receita" checked class="peer hidden" />
+                <div class="py-2 text-center rounded-xl border border-rosewood-200 text-xs font-bold peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600">Entrada (Receita)</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="tx-type" value="despesa" class="peer hidden" />
+                <div class="py-2 text-center rounded-xl border border-rosewood-200 text-xs font-bold peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600">Saída (Despesa)</div>
+              </label>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-purple-100 mb-1">Descrição</label>
+              <input id="tx-desc" type="text" required placeholder="Ex: Compra de cola / Atendimento extra" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Valor (R$)</label>
+                <input id="tx-amount" type="number" step="0.01" required placeholder="0,00" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Data</label>
+                <input id="tx-date" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" value="${formatDateBR(TODAY_ISO)}" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Categoria</label>
+                <select id="tx-cat" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs bg-[#161222]">
+                  <option value="Atendimento">Atendimento</option>
+                  <option value="Insumos">Insumos Lash</option>
+                  <option value="Estrutura">Aluguel / Contas</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="Outros">Outros</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Pagamento</label>
+                <select id="tx-pay" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs bg-[#161222]">
+                  <option value="Pix">Pix</option>
+                  <option value="Cartão Crédito">Cartão Crédito</option>
+                  <option value="Cartão Débito">Cartão Débito</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-rosewood-600 text-white text-xs font-bold">Salvar Lançamento</button>
+          </form>
+        `);
+
+        document.getElementById('close-modal-x').addEventListener('click', closeModal);
+        const txDateIn = document.getElementById('tx-date');
+        txDateIn.addEventListener('input', () => { txDateIn.value = maskDateBR(txDateIn.value); });
+        document.getElementById('tx-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const txDateIso = parseDateBR(txDateIn.value);
+          if (!txDateIso) { showToast('Use o formato DD/MM/AAAA na data'); return; }
+          const type = document.querySelector('input[name="tx-type"]:checked').value;
+          state.transactions.unshift({
+            id: 't' + Date.now(),
+            date: txDateIso,
+            type,
+            category: document.getElementById('tx-cat').value,
+            description: document.getElementById('tx-desc').value.trim(),
+            amount: Number(document.getElementById('tx-amount').value),
+            payment: document.getElementById('tx-pay').value
+          });
+          saveState();
+          closeModal();
+          showToast('Lançamento salvo no caixa!');
+          render();
+        });
+      }
+
+      function openAccountingPdfModal() {
+        const activeMonth = state.financeMonth || TODAY_ISO.slice(0, 7);
+        const monthsSet = new Set(state.transactions.map(t => t.date.slice(0, 7)));
+        monthsSet.add(TODAY_ISO.slice(0, 7));
+        monthsSet.add(activeMonth);
+        const monthsList = Array.from(monthsSet).sort().reverse();
+        const cnpj = state.companyInfo?.cnpj || '';
+        const regime = state.companyInfo?.taxRegime || 'MEI';
+
+        openModal(`
+          <div class="p-4 border-b border-rosewood-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rosewood-900">Relatório PDF para Contabilidade</h3>
+            <button type="button" id="close-modal-x" class="p-1 text-purple-300/50"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <form id="pdf-form" class="p-4 space-y-3">
+            <p class="text-[11px] text-purple-200/80">Gera um PDF completo (estilo Livro-Caixa e DRE simplificada) com receitas por forma de pagamento, despesas por categoria e extrato detalhado para enviar ao contador.</p>
+            <div>
+              <label class="block text-xs font-semibold text-purple-100 mb-1">Mês de Referência</label>
+              <select id="pdf-month" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs">
+                ${monthsList.map(m => `<option value="${m}" ${m === activeMonth ? 'selected' : ''}>${formatMonthTitle(m)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">CNPJ (opcional)</label>
+                <input id="pdf-cnpj" type="text" value="${cnpj}" placeholder="00.000.000/0001-00" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Enquadramento</label>
+                <select id="pdf-regime" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs">
+                  <option value="MEI" ${regime === 'MEI' ? 'selected' : ''}>MEI</option>
+                  <option value="Simples Nacional" ${regime === 'Simples Nacional' ? 'selected' : ''}>Simples Nacional</option>
+                  <option value="Autônomo" ${regime === 'Autônomo' ? 'selected' : ''}>Autônomo</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="submit" id="btn-pdf-download" class="py-3 rounded-xl bg-[#261D3B] text-purple-200 border border-purple-500/30 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-purple-800/40">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Baixar PDF</span>
+              </button>
+              <button type="button" id="btn-pdf-share" class="py-3 rounded-xl bg-rosewood-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-rosewood-700">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+                <span>Compartilhar</span>
+              </button>
+            </div>
+          </form>
+        `);
+
+        document.getElementById('close-modal-x').addEventListener('click', closeModal);
+        function handlePdfAction(mode) {
+          const ym = document.getElementById('pdf-month').value;
+          const cnpjVal = document.getElementById('pdf-cnpj').value.trim();
+          const regimeVal = document.getElementById('pdf-regime').value;
+          state.companyInfo = { cnpj: cnpjVal, taxRegime: regimeVal };
+          saveState();
+          generateAccountingPDF(ym, cnpjVal, regimeVal, mode);
+          closeModal();
+        }
+        document.getElementById('pdf-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          handlePdfAction('download');
+        });
+        document.getElementById('btn-pdf-share').addEventListener('click', () => handlePdfAction('share'));
+      }
+
+      async function generateAccountingPDF(ym, cnpj, regime, mode = 'download') {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Biblioteca de PDF carregando, tente novamente.');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const monthTx = state.transactions
+          .filter(t => t.date.startsWith(ym))
+          .sort((a, b) => a.date.localeCompare(b.date));
+
+        const receitas = monthTx.filter(t => t.type === 'receita').reduce((s, t) => s + Number(t.amount), 0);
+        const despesas = monthTx.filter(t => t.type === 'despesa').reduce((s, t) => s + Number(t.amount), 0);
+        const lucro = receitas - despesas;
+        const margem = receitas > 0 ? ((lucro / receitas) * 100).toFixed(1) : '0.0';
+
+        // Header bar
+        doc.setFillColor(24, 18, 38);
+        doc.rect(0, 0, 210, 34, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(16);
+        doc.setFont('helvetica', 'bold');
+        doc.text('STUDIO ANA MANOEL — FECHAMENTO CONTABIL MENSAL', 14, 14);
+        doc.setFontSize(9.5);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`Competencia: ${formatMonthTitle(ym)}   |   Regime: ${regime}${cnpj ? '   |   CNPJ: ' + cnpj : ''}`, 14, 22);
+        doc.text(`Emitido em: ${formatDateBR(TODAY_ISO)}   |   Prestacao de Servicos (Lash Design)`, 14, 28);
+
+        // 1. DRE Simplificada
+        doc.setTextColor(30, 20, 50);
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.text('1. Resumo Executivo (Apuracao Mensal)', 14, 44);
+
+        doc.autoTable({
+          startY: 47,
+          head: [['Receita Bruta (Servicos)', 'Despesas Operacionais', 'Resultado Liquido', 'Margem']],
+          body: [[formatBRL(receitas), formatBRL(despesas), formatBRL(lucro), `${margem}%`]],
+          theme: 'grid',
+          headStyles: { fillColor: [126, 34, 206], textColor: 255, fontSize: 9 },
+          bodyStyles: { fontSize: 10, fontStyle: 'bold', textColor: [30, 20, 50] }
+        });
+
+        // 2. Conciliação por Forma de Pagamento (Receitas)
+        const byPay = {};
+        monthTx.filter(t => t.type === 'receita').forEach(t => {
+          byPay[t.payment] = (byPay[t.payment] || 0) + Number(t.amount);
+        });
+        const payRows = Object.entries(byPay).map(([k, v]) => [
+          k,
+          formatBRL(v),
+          receitas > 0 ? `${((v / receitas) * 100).toFixed(1)}%` : '0.0%'
+        ]);
+        if (payRows.length === 0) payRows.push(['Sem receitas no periodo', formatBRL(0), '0.0%']);
+
+        let y = doc.lastAutoTable.finalY + 8;
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.text('2. Receitas por Forma de Pagamento (Conciliacao)', 14, y);
+        doc.autoTable({
+          startY: y + 3,
+          head: [['Meio de Recebimento', 'Total (R$)', '% da Receita']],
+          body: payRows,
+          theme: 'striped',
+          headStyles: { fillColor: [88, 28, 135], textColor: 255, fontSize: 9 },
+          bodyStyles: { fontSize: 9 }
+        });
+
+        // 3. Despesas por Categoria
+        const byCat = {};
+        monthTx.filter(t => t.type === 'despesa').forEach(t => {
+          byCat[t.category] = (byCat[t.category] || 0) + Number(t.amount);
+        });
+        const catRows = Object.entries(byCat).map(([k, v]) => [
+          k,
+          formatBRL(v),
+          despesas > 0 ? `${((v / despesas) * 100).toFixed(1)}%` : '0.0%'
+        ]);
+        if (catRows.length === 0) catRows.push(['Sem despesas no periodo', formatBRL(0), '0.0%']);
+
+        y = doc.lastAutoTable.finalY + 8;
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.text('3. Despesas por Categoria', 14, y);
+        doc.autoTable({
+          startY: y + 3,
+          head: [['Categoria', 'Total (R$)', '% das Despesas']],
+          body: catRows,
+          theme: 'striped',
+          headStyles: { fillColor: [88, 28, 135], textColor: 255, fontSize: 9 },
+          bodyStyles: { fontSize: 9 }
+        });
+
+        // 4. Livro-Caixa Detalhado
+        y = doc.lastAutoTable.finalY + 8;
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.text('4. Extrato Detalhado (Livro-Caixa)', 14, y);
+        const txRows = monthTx.map(t => [
+          formatDateBR(t.date),
+          t.type === 'receita' ? 'Entrada' : 'Saida',
+          t.category,
+          t.description,
+          t.payment,
+          (t.type === 'receita' ? '+' : '-') + formatBRL(t.amount)
+        ]);
+        if (txRows.length === 0) txRows.push(['-', '-', '-', 'Nenhuma movimentacao registrada neste mes', '-', formatBRL(0)]);
+
+        doc.autoTable({
+          startY: y + 3,
+          head: [['Data', 'Tipo', 'Categoria', 'Descricao', 'Pagamento', 'Valor']],
+          body: txRows,
+          theme: 'grid',
+          headStyles: { fillColor: [24, 18, 38], textColor: 255, fontSize: 8.5 },
+          bodyStyles: { fontSize: 8 }
+        });
+
+        // 5. Checklist de Documentos Anexos para o Contador
+        y = doc.lastAutoTable.finalY + 8;
+        if (y > 255) { doc.addPage(); y = 18; }
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'bold');
+        doc.text('Checklist de Anexos para a Contabilidade:', 14, y);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.text('[ ] Extrato bancario completo do mes (PDF/OFX)   [ ] Relatorio da maquininha de cartao', 14, y + 6);
+        doc.text('[ ] Notas Fiscais de Servico (NFS-e) emitidas    [ ] Notas Fiscais de compras/insumos e aluguel', 14, y + 11);
+
+        const filename = `Relatorio_Contabil_Studio_Ana_Manoel_${ym}.pdf`;
+        if (mode === 'share') {
+          try {
+            const pdfBlob = doc.output('blob');
+            const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+              await navigator.share({
+                title: `Fechamento Contábil — ${formatMonthTitle(ym)}`,
+                text: `Relatório financeiro mensal do Studio Ana Manoel (${formatMonthTitle(ym)}) para a contabilidade.`,
+                files: [pdfFile]
+              });
+              showToast('Relatório compartilhado!');
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+          doc.save(filename);
+          showToast('Compartilhamento nativo indisponível aqui; PDF baixado!');
+          return;
+        }
+        doc.save(filename);
+        showToast('PDF contábil gerado com sucesso!');
+      }
+
+      function openGoalModal() {
+        openModal(`
+          <div class="p-4 border-b border-rosewood-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rosewood-900">Definir Meta Mensal</h3>
+            <button type="button" id="close-modal-x" class="p-1 text-purple-300/50"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <form id="goal-form" class="p-4 space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-purple-100 mb-1">Meta de Faturamento (R$)</label>
+              <input id="goal-input" type="number" step="50" value="${state.monthlyGoal}" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-sm font-bold" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-rosewood-600 text-white text-xs font-bold">Atualizar Meta</button>
+          </form>
+        `);
+        document.getElementById('close-modal-x').addEventListener('click', closeModal);
+        document.getElementById('goal-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.monthlyGoal = Number(document.getElementById('goal-input').value) || 0;
+          saveState();
+          closeModal();
+          showToast('Meta atualizada!');
+          render();
+        });
+      }
+
+      function openClientDetailModal(clientId) {
+        const c = state.clients.find(x => x.id === clientId);
+        const isNew = !c;
+        const data = c || {
+          id: 'c' + Date.now(), name: '', phone: '', birthday: '', loyalty: 0, visits: 0,
+          mapping: { curl: 'CC', thickness: '0.07', lengths: '8-12mm', style: 'Boneca', glue: 'Elite Master', allergy: 'Nenhuma', consentSigned: false }
+        };
+
+        openModal(`
+          <div class="p-4 border-b border-rosewood-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rosewood-900">${isNew ? 'Nova Cliente' : 'Ficha Lash &amp; Anamnese'}</h3>
+            <button type="button" id="close-modal-x" class="p-1 text-purple-300/50"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <form id="client-form" class="p-4 space-y-3 overflow-y-auto">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="col-span-2">
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Nome Completo</label>
+                <input id="cf-name" type="text" value="${data.name}" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">WhatsApp</label>
+                <input id="cf-phone" type="tel" value="${data.phone}" placeholder="19999999999" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Aniversário</label>
+                <input id="cf-bday" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" value="${formatDateBR(data.birthday)}" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+            </div>
+
+            <div class="bg-rosewood-50 rounded-2xl p-3 space-y-2.5">
+              <p class="text-xs font-bold text-rosewood-900">Mapping &amp; Ficha Técnica</p>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-purple-200/80 mb-0.5">Curvatura</label>
+                  <input id="cf-curl" type="text" value="${data.mapping?.curl || ''}" class="w-full p-2 rounded-lg border border-rosewood-200 text-xs bg-[#161222]" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-purple-200/80 mb-0.5">Espessura</label>
+                  <input id="cf-thick" type="text" value="${data.mapping?.thickness || ''}" class="w-full p-2 rounded-lg border border-rosewood-200 text-xs bg-[#161222]" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-purple-200/80 mb-0.5">Tamanhos</label>
+                  <input id="cf-len" type="text" value="${data.mapping?.lengths || ''}" class="w-full p-2 rounded-lg border border-rosewood-200 text-xs bg-[#161222]" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-purple-200/80 mb-0.5">Estilo</label>
+                  <input id="cf-style" type="text" value="${data.mapping?.style || ''}" class="w-full p-2 rounded-lg border border-rosewood-200 text-xs bg-[#161222]" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-purple-200/80 mb-0.5">Adesivo (Cola)</label>
+                  <input id="cf-glue" type="text" value="${data.mapping?.glue || ''}" class="w-full p-2 rounded-lg border border-rosewood-200 text-xs bg-[#161222]" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-purple-200/80 mb-0.5">Retenção / Umidade do Dia</label>
+                <input id="cf-retention" type="text" value="${data.mapping?.retention || ''}" placeholder="Ex: Ótima (20d) • Umidade 52%" class="w-full p-2 rounded-lg border border-rosewood-200 text-xs bg-[#161222]" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-purple-200/80 mb-0.5">Alergias / Observações</label>
+                <input id="cf-allergy" type="text" value="${data.mapping?.allergy || ''}" class="w-full p-2 rounded-lg border border-rosewood-200 text-xs bg-[#161222]" />
+              </div>
+              <label class="flex items-center gap-2 text-xs text-rosewood-900 font-medium pt-1">
+                <input id="cf-consent" type="checkbox" ${data.mapping?.consentSigned ? 'checked' : ''} class="rounded text-purple-400" />
+                <span>Termo de consentimento assinado</span>
+              </label>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-rosewood-600 text-white text-xs font-bold">Salvar Ficha</button>
+          </form>
+        `);
+
+        document.getElementById('close-modal-x').addEventListener('click', closeModal);
+        const bdayInput = document.getElementById('cf-bday');
+        bdayInput.addEventListener('input', () => {
+          bdayInput.value = maskDateBR(bdayInput.value);
+        });
+        document.getElementById('client-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const bdayRaw = bdayInput.value.trim();
+          const bdayIso = parseDateBR(bdayRaw);
+          if (bdayRaw && !bdayIso) {
+            showToast('Use o formato DD/MM/AAAA no nascimento');
+            return;
+          }
+          const updated = {
+            id: data.id,
+            name: document.getElementById('cf-name').value.trim(),
+            phone: document.getElementById('cf-phone').value.trim(),
+            birthday: bdayIso,
+            loyalty: data.loyalty || 0,
+            visits: data.visits || 0,
+            lastVisit: data.lastVisit || '',
+            mapping: {
+              curl: document.getElementById('cf-curl').value.trim(),
+              thickness: document.getElementById('cf-thick').value.trim(),
+              lengths: document.getElementById('cf-len').value.trim(),
+              style: document.getElementById('cf-style').value.trim(),
+              glue: document.getElementById('cf-glue').value.trim(),
+              retention: document.getElementById('cf-retention').value.trim(),
+              allergy: document.getElementById('cf-allergy').value.trim(),
+              consentSigned: document.getElementById('cf-consent').checked
+            }
+          };
+          if (isNew) state.clients.push(updated);
+          else Object.assign(c, updated);
+          saveState();
+          closeModal();
+          showToast(isNew ? 'Cliente cadastrada!' : 'Ficha atualizada!');
+          render();
+        });
+      }
+
+      function openServiceModal() {
+        openModal(`
+          <div class="p-4 border-b border-rosewood-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rosewood-900">Novo Serviço no Catálogo</h3>
+            <button type="button" id="close-modal-x" class="p-1 text-purple-300/50"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <form id="svc-form" class="p-4 space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-purple-100 mb-1">Nome do Procedimento</label>
+              <input id="sf-name" type="text" required placeholder="Ex: Volume Egípcio" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-purple-100 mb-1">Categoria</label>
+              <select id="sf-cat" class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs bg-[#161222]">
+                <option value="Extensão">Extensão</option>
+                <option value="Manutenção">Manutenção</option>
+                <option value="Lash Lifting">Lash Lifting</option>
+                <option value="Remoção">Remoção</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Duração (min)</label>
+                <input id="sf-dur" type="number" step="15" value="120" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Preço (R$)</label>
+                <input id="sf-price" type="number" step="5" value="180" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-rosewood-600 text-white text-xs font-bold">Adicionar ao Catálogo</button>
+          </form>
+        `);
+        document.getElementById('close-modal-x').addEventListener('click', closeModal);
+        document.getElementById('svc-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.services.push({
+            id: 's' + Date.now(),
+            name: document.getElementById('sf-name').value.trim(),
+            category: document.getElementById('sf-cat').value,
+            duration: Number(document.getElementById('sf-dur').value),
+            price: Number(document.getElementById('sf-price').value),
+            online: true
+          });
+          saveState();
+          closeModal();
+          showToast('Serviço adicionado!');
+          render();
+        });
+      }
+
+      function openBlockModal() {
+        openModal(`
+          <div class="p-4 border-b border-rosewood-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rosewood-900">Bloquear Horário na Agenda</h3>
+            <button type="button" id="close-modal-x" class="p-1 text-purple-300/50"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <form id="block-form" class="p-4 space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Data</label>
+                <input id="bf-date" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" value="${formatDateBR(state.selectedDate)}" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-100 mb-1">Início (24h)</label>
+                <input id="bf-time" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="12:00" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-purple-100 mb-1">Duração (min)</label>
+              <input id="bf-dur" type="number" step="15" value="60" required class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-purple-100 mb-1">Motivo</label>
+              <input id="bf-notes" type="text" value="Almoço / Pausa" placeholder="Ex: Almoço, Folga, Curso..." class="w-full p-2.5 rounded-xl border border-rosewood-200 text-xs" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold">Bloquear Horário</button>
+          </form>
+        `);
+        document.getElementById('close-modal-x').addEventListener('click', closeModal);
+        const bfDateIn = document.getElementById('bf-date');
+        const bfTimeIn = document.getElementById('bf-time');
+        bfDateIn.addEventListener('input', () => { bfDateIn.value = maskDateBR(bfDateIn.value); });
+        bfTimeIn.addEventListener('input', () => { bfTimeIn.value = maskTimeBR(bfTimeIn.value); });
+        document.getElementById('block-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const date = parseDateBR(bfDateIn.value);
+          const time24 = parseTimeBR(bfTimeIn.value);
+          if (!date) { showToast('Use o formato DD/MM/AAAA na data'); return; }
+          if (!time24) { showToast('Use o formato HH:MM (24h) no horário'); return; }
+          state.appointments.push({
+            id: 'b' + Date.now(),
+            date,
+            time: time24,
+            clientId: '',
+            serviceId: '',
+            price: 0,
+            deposit: 0,
+            duration: Number(document.getElementById('bf-dur').value || 60),
+            status: 'bloqueado',
+            notes: document.getElementById('bf-notes').value.trim()
+          });
+          state.activeTab = 'agenda';
+          state.selectedDate = date;
+          saveState();
+          closeModal();
+          showToast('Horário bloqueado na agenda!');
+          render();
+        });
+      }
+
+      // --- GLOBAL EVENTS ---
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById('fab-add').addEventListener('click', () => {
+        if (state.activeTab === 'agenda') openAppointmentModal(null);
+        else if (state.activeTab === 'financas') openTransactionModal();
+        else if (state.activeTab === 'clientes') openClientDetailModal(null);
+        else if (state.activeTab === 'servicos') openServiceModal();
+      });
+
+      function openBackupModal() {
+        const stats = `${state.clients.length} clientes • ${state.appointments.length} agendamentos • ${state.transactions.length} lançamentos`;
+        const dateSlug = formatDateBR(TODAY_ISO).replace(/\//g, '-');
+        const backupFilename = `LashFlow_Backup_${dateSlug}.json`;
+
+        openModal(`
+          <div class="p-4 border-b border-rosewood-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rosewood-900">Backup &amp; Restauração</h3>
+            <button type="button" id="close-modal-x" class="p-1 text-purple-300/50"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="bg-[#1D172B] rounded-2xl p-3 border border-rosewood-100 text-xs space-y-1">
+              <p class="font-bold text-purple-100">Dados salvos atualmente</p>
+              <p class="text-[11px] text-purple-300/80">${stats}</p>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-xs font-bold text-purple-100">Salvar cópia de segurança</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="btn-export-download" class="py-2.5 px-3 rounded-xl bg-[#261D3B] text-purple-200 border border-purple-500/30 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-purple-800/40">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>Baixar Arquivo</span>
+                </button>
+                <button type="button" id="btn-export-share" class="py-2.5 px-3 rounded-xl bg-rosewood-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-rosewood-700">
+                  <i data-lucide="share-2" class="w-4 h-4"></i>
+                  <span>Compartilhar</span>
+                </button>
+              </div>
+              <p class="text-[10px] text-purple-300/60">Salve o arquivo <code class="text-purple-300">${backupFilename}</code> no celular, Google Drive ou WhatsApp para nunca perder seus dados.</p>
+            </div>
+
+            <div class="pt-2 border-t border-rosewood-100 space-y-2">
+              <p class="text-xs font-bold text-purple-100">Restaurar de um backup</p>
+              <label class="w-full py-2.5 px-3 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-emerald-500/25">
+                <i data-lucide="upload" class="w-4 h-4"></i>
+                <span>Importar Arquivo de Backup (.json)</span>
+                <input id="input-import-backup" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        `);
+
+        document.getElementById('close-modal-x').addEventListener('click', closeModal);
+
+        function buildBackupBlob() {
+          const payload = {
+            app: 'LashFlow',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            data: state
+          };
+          return new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        }
+
+        function triggerBackupDownload(blob) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = backupFilename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        document.getElementById('btn-export-download').addEventListener('click', () => {
+          triggerBackupDownload(buildBackupBlob());
+          showToast('Arquivo de backup salvo!');
+        });
+
+        document.getElementById('btn-export-share').addEventListener('click', async () => {
+          const blob = buildBackupBlob();
+          try {
+            const file = new File([blob], backupFilename, { type: 'application/json' });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: 'Backup LashFlow — Studio Ana Manoel',
+                text: 'Cópia de segurança dos dados do Studio Ana Manoel.',
+                files: [file]
+              });
+              showToast('Backup compartilhado!');
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+          triggerBackupDownload(blob);
+          showToast('Arquivo de backup baixado!');
+        });
+
+        document.getElementById('input-import-backup').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || ''));
+              const restored = parsed && parsed.data ? parsed.data : parsed;
+              if (!restored || !Array.isArray(restored.services) || !Array.isArray(restored.clients) || !Array.isArray(restored.appointments) || !Array.isArray(restored.transactions)) {
+                showToast('Arquivo de backup inválido!');
+                return;
+              }
+              state = Object.assign({}, DEFAULT_DATA, restored);
+              saveState();
+              closeModal();
+              showToast('Backup restaurado com sucesso!');
+              render();
+            } catch (err) {
+              showToast('Não foi possível ler o arquivo de backup');
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      document.getElementById('btn-backup').addEventListener('click', openBackupModal);
+      document.getElementById('btn-block-time').addEventListener('click', openBlockModal);
+
+      // Generate PNG apple-touch-icon for iOS Home Screen
+      (function setIosIcon() {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 180; c.height = 180;
+          const ctx = c.getContext('2d');
+          const g = ctx.createLinearGradient(0, 0, 180, 180);
+          g.addColorStop(0, '#A855F7');
+          g.addColorStop(1, '#7E22CE');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 180, 180);
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, 180, 180);
+            const link = document.getElementById('apple-touch-icon-link');
+            if (link) link.href = c.toDataURL('image/png');
+          };
+          img.src = document.querySelector('link[rel="icon"]').href;
+        } catch (e) {}
+      })();
+
+      // Init
+      render();
+    })();
+  </script>
+</body>
+</html>
