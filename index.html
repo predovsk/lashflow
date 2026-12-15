@@ -110,6 +110,22 @@
       <span id="fab-label">Agendar</span>
     </button>
 
+    <!-- First-Time Interactive Tutorial Overlay Card -->
+    <div id="tutorial-card" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[424px] z-40 bg-[#1F1635]/95 backdrop-blur-md border border-purple-500/60 rounded-2xl p-3.5 shadow-2xl shadow-purple-900/50 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <span id="tut-step-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-600 text-white">Tutorial 1/4</span>
+        <button type="button" id="tut-skip-btn" class="text-[11px] font-semibold text-purple-300 hover:text-white">Pular e Zerar</button>
+      </div>
+      <div>
+        <h4 id="tut-title" class="text-sm font-bold text-white"></h4>
+        <p id="tut-desc" class="text-xs text-purple-200/90 mt-0.5 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-between pt-1">
+        <button type="button" id="tut-prev-btn" class="px-3 py-1.5 rounded-xl bg-[#2B2046] text-purple-200 text-xs font-semibold">Voltar</button>
+        <button type="button" id="tut-next-btn" class="px-4 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-500">Próximo →</button>
+      </div>
+    </div>
+
     <!-- Bottom Tab Bar (iOS Style) -->
     <nav class="fixed bottom-0 w-full max-w-md z-30 bg-[#120E1C]/95 backdrop-blur-md border-t border-rosewood-100 px-2 py-1.5 flex items-center justify-around">
       <button type="button" data-tab="agenda" class="tab-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-purple-400 font-semibold transition">
@@ -150,13 +166,22 @@
       'use strict';
 
       const STORAGE_KEY = 'lashflow_studio_v1';
-      const TODAY_ISO = '2026-12-15';
+      const _now = new Date();
+      const TODAY_ISO = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, '0')}-${String(_now.getDate()).padStart(2, '0')}`;
+
+      function addDaysISO(iso, delta) {
+        const d = new Date(iso + 'T12:00:00');
+        d.setDate(d.getDate() + delta);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
 
       const DEFAULT_DATA = {
+        tutorialDone: false,
+        tutorialStep: 0,
         activeTab: 'agenda',
         selectedDate: TODAY_ISO,
         agendaCalView: 'semana',
-        agendaCalMonth: '2026-12',
+        agendaCalMonth: TODAY_ISO.slice(0, 7),
         agendaFilter: 'todos',
         financePeriod: 'mes',
         financeMonth: TODAY_ISO.slice(0, 7),
@@ -164,7 +189,7 @@
         financePickerYear: Number(TODAY_ISO.slice(0, 4)),
         financeFilter: 'todos',
         monthlyGoal: 8500,
-        glueOpenedDate: '2026-11-20',
+        glueOpenedDate: addDaysISO(TODAY_ISO, -25),
         companyInfo: { cnpj: '', taxRegime: 'MEI' },
         services: [
           { id: 's1', name: 'Volume Brasileiro', category: 'Extensão', duration: 120, price: 180, online: true },
@@ -176,46 +201,44 @@
         ],
         clients: [
           {
-            id: 'c1', name: 'Camila Oliveira', phone: '19991234567', birthday: '1996-12-15',
-            loyalty: 4, visits: 8, lastVisit: '2026-11-28',
+            id: 'c1', name: 'Camila Oliveira', phone: '19991234567', birthday: '1996-' + TODAY_ISO.slice(5),
+            loyalty: 4, visits: 8, lastVisit: addDaysISO(TODAY_ISO, -17),
             mapping: { curl: 'CC', thickness: '0.07', lengths: '9-13mm', style: 'Gatinho', glue: 'Elite Master', retention: 'Ótima (21d) • Umidade 52%', allergy: 'Nenhuma', consentSigned: true }
           },
           {
             id: 'c2', name: 'Mariana Costa', phone: '19998765432', birthday: '1994-05-22',
-            loyalty: 2, visits: 5, lastVisit: '2026-11-25',
+            loyalty: 2, visits: 5, lastVisit: addDaysISO(TODAY_ISO, -20),
             mapping: { curl: 'D', thickness: '0.05', lengths: '8-12mm', style: 'Boneca', glue: 'Cherry Lash', retention: 'Boa (18d) • Umidade 55%', allergy: 'Sensibilidade leve a vapor', consentSigned: true }
           },
           {
             id: 'c3', name: 'Beatriz Santos', phone: '19982341122', birthday: '1999-08-10',
-            loyalty: 5, visits: 11, lastVisit: '2026-12-01',
+            loyalty: 5, visits: 11, lastVisit: addDaysISO(TODAY_ISO, -14),
             mapping: { curl: 'C', thickness: '0.15', lengths: '8-11mm', style: 'Natural', glue: 'Elite Master', retention: 'Excelente (24d)', allergy: 'Nenhuma', consentSigned: true }
           },
           {
             id: 'c4', name: 'Juliana Mendes', phone: '19993457788', birthday: '1992-03-14',
-            loyalty: 1, visits: 2, lastVisit: '2026-12-10',
+            loyalty: 1, visits: 2, lastVisit: addDaysISO(TODAY_ISO, -5),
             mapping: { curl: 'L', thickness: '0.07', lengths: '9-13mm', style: 'Fox Eyes', glue: 'Cherry Lash', retention: 'Primeira visita', allergy: 'Nenhuma', consentSigned: false }
           }
         ],
         appointments: [
-          { id: 'a1', date: '2026-12-15', time: '09:00', clientId: 'c1', serviceId: 's1', price: 180, deposit: 50, duration: 120, status: 'concluido', notes: 'Aniversariante! Aplicar brinde hidratação labial.' },
-          { id: 'a2', date: '2026-12-15', time: '11:30', clientId: 'c2', serviceId: 's4', price: 120, deposit: 0, duration: 90, status: 'confirmado', notes: 'Manutenção 20 dias - manter estilo Boneca.' },
-          { id: 'a3', date: '2026-12-15', time: '13:15', clientId: '', serviceId: '', price: 0, deposit: 0, duration: 45, status: 'bloqueado', notes: 'Almoço / Descanso' },
-          { id: 'a4', date: '2026-12-15', time: '14:30', clientId: 'c3', serviceId: 's3', price: 220, deposit: 50, duration: 150, status: 'pendente', notes: 'Sinal Pix de R$ 50 pago. Aguardando confirmação.' },
-          { id: 'a5', date: '2026-12-15', time: '17:30', clientId: 'c4', serviceId: 's5', price: 140, deposit: 0, duration: 75, status: 'confirmado', notes: 'Assinar termo de consentimento na chegada.' },
-          { id: 'a5', date: '2026-12-16', time: '10:00', clientId: 'c2', serviceId: 's1', price: 180, duration: 120, status: 'confirmado', notes: '' },
-          { id: 'a6', date: '2026-12-17', time: '15:00', clientId: 'c1', serviceId: 's4', price: 120, duration: 90, status: 'pendente', notes: '' }
+          { id: 'a1', date: TODAY_ISO, time: '09:00', clientId: 'c1', serviceId: 's1', price: 180, deposit: 50, duration: 120, status: 'concluido', notes: 'Aniversariante! Aplicar brinde hidratação labial.' },
+          { id: 'a2', date: TODAY_ISO, time: '11:30', clientId: 'c2', serviceId: 's4', price: 120, deposit: 0, duration: 90, status: 'confirmado', notes: 'Manutenção 20 dias - manter estilo Boneca.' },
+          { id: 'a3', date: TODAY_ISO, time: '13:15', clientId: '', serviceId: '', price: 0, deposit: 0, duration: 45, status: 'bloqueado', notes: 'Almoço / Descanso' },
+          { id: 'a4', date: TODAY_ISO, time: '14:30', clientId: 'c3', serviceId: 's3', price: 220, deposit: 50, duration: 150, status: 'pendente', notes: 'Sinal Pix de R$ 50 pago. Aguardando confirmação.' },
+          { id: 'a5', date: TODAY_ISO, time: '17:30', clientId: 'c4', serviceId: 's5', price: 140, deposit: 0, duration: 75, status: 'confirmado', notes: 'Assinar termo de consentimento na chegada.' },
+          { id: 'a6', date: addDaysISO(TODAY_ISO, 1), time: '10:00', clientId: 'c2', serviceId: 's1', price: 180, deposit: 0, duration: 120, status: 'confirmado', notes: '' },
+          { id: 'a7', date: addDaysISO(TODAY_ISO, 2), time: '15:00', clientId: 'c1', serviceId: 's4', price: 120, deposit: 0, duration: 90, status: 'pendente', notes: '' }
         ],
         transactions: [
-          { id: 't1', date: '2026-12-15', type: 'receita', category: 'Atendimento', description: 'Volume Brasileiro — Camila Oliveira', amount: 180, payment: 'Pix' },
-          { id: 't2', date: '2026-12-14', type: 'receita', category: 'Atendimento', description: 'Mega Volume — Larissa Souza', amount: 220, payment: 'Cartão Crédito' },
-          { id: 't3', date: '2026-12-14', type: 'despesa', category: 'Insumos', description: 'Reposicão Cola + Caixas Fio Y Nagaraku', amount: 285, payment: 'Pix' },
-          { id: 't4', date: '2026-12-12', type: 'receita', category: 'Atendimento', description: 'Manutenção — Beatriz Santos', amount: 120, payment: 'Pix' },
-          { id: 't5', date: '2026-12-10', type: 'despesa', category: 'Estrutura', description: 'Aluguel Sala Studio + Condomínio', amount: 1150, payment: 'Pix' },
-          { id: 't6', date: '2026-12-08', type: 'receita', category: 'Atendimento', description: 'Lash Lifting — Paula Lima', amount: 140, payment: 'Cartão Débito' },
-          { id: 't7', date: '2026-12-05', type: 'receita', category: 'Atendimento', description: 'Volume Brasileiro — Ana Clara', amount: 180, payment: 'Pix' },
-          { id: 't8', date: '2026-12-03', type: 'despesa', category: 'Marketing', description: 'Impulsionamento Instagram (Natal)', amount: 150, payment: 'Cartão Crédito' },
-          { id: 't9', date: '2026-11-28', type: 'receita', category: 'Atendimento', description: 'Fechamento Semana Novembro', amount: 1420, payment: 'Pix' },
-          { id: 't10', date: '2026-11-20', type: 'despesa', category: 'Insumos', description: 'Pad Gel + Escovinhas + Brumas', amount: 210, payment: 'Dinheiro' }
+          { id: 't1', date: TODAY_ISO, type: 'receita', category: 'Atendimento', description: 'Volume Brasileiro — Camila Oliveira', amount: 180, payment: 'Pix' },
+          { id: 't2', date: addDaysISO(TODAY_ISO, -1), type: 'receita', category: 'Atendimento', description: 'Mega Volume — Larissa Souza', amount: 220, payment: 'Cartão Crédito' },
+          { id: 't3', date: addDaysISO(TODAY_ISO, -1), type: 'despesa', category: 'Insumos', description: 'Reposição Cola + Caixas Fio Y', amount: 285, payment: 'Pix' },
+          { id: 't4', date: addDaysISO(TODAY_ISO, -3), type: 'receita', category: 'Atendimento', description: 'Manutenção — Beatriz Santos', amount: 120, payment: 'Pix' },
+          { id: 't5', date: addDaysISO(TODAY_ISO, -5), type: 'despesa', category: 'Estrutura', description: 'Aluguel Sala Studio + Condomínio', amount: 1150, payment: 'Pix' },
+          { id: 't6', date: addDaysISO(TODAY_ISO, -7), type: 'receita', category: 'Atendimento', description: 'Lash Lifting — Paula Lima', amount: 140, payment: 'Cartão Débito' },
+          { id: 't7', date: addDaysISO(TODAY_ISO, -10), type: 'receita', category: 'Atendimento', description: 'Volume Brasileiro — Ana Clara', amount: 180, payment: 'Pix' },
+          { id: 't8', date: addDaysISO(TODAY_ISO, -12), type: 'despesa', category: 'Marketing', description: 'Impulsionamento Instagram', amount: 150, payment: 'Cartão Crédito' }
         ]
       };
 
@@ -447,6 +470,7 @@
           else if (state.activeTab === 'financas') renderFinancas(container);
           else if (state.activeTab === 'clientes') renderClientes(container);
           else if (state.activeTab === 'servicos') renderServicos(container);
+          renderTutorial();
           if (window.lucide) lucide.createIcons();
         } catch (err) {
           console.error(err);
@@ -854,7 +878,7 @@
 
           <!-- Glue Validity Alert -->
           ${(() => {
-            const glueDays = daysBetween(state.glueOpenedDate, TODAY_ISO);
+            const glueDays = state.glueOpenedDate ? daysBetween(state.glueOpenedDate, TODAY_ISO) : 0;
             const expired = glueDays >= 30;
             return `
               <div class="bg-[#161222] rounded-2xl p-3 border ${expired ? 'border-amber-500/40 bg-amber-500/150/10' : 'border-rosewood-100'} shadow-xs flex items-center justify-between gap-2">
@@ -2161,6 +2185,86 @@
 
       document.getElementById('btn-backup').addEventListener('click', openBackupModal);
       document.getElementById('btn-block-time').addEventListener('click', openBlockModal);
+
+      const TUTORIAL_STEPS = [
+        {
+          tab: 'agenda',
+          title: '1. Agenda, Lembretes & Sinal Pix',
+          desc: 'Aqui ficam seus horários do dia, alertas de manutenção e aniversariantes com mensagens prontas no WhatsApp, valor restante após o Sinal Pix e o botão Bloquear/Ver mês.'
+        },
+        {
+          tab: 'financas',
+          title: '2. Finanças & PDF para Contabilidade',
+          desc: 'Acompanhe receitas, despesas, lucro líquido, meta mensal e validade da cola. Escolha qualquer mês e gere o relatório em PDF pronto para enviar ao contador.'
+        },
+        {
+          tab: 'clientes',
+          title: '3. Clientes, Mapping & Fidelidade',
+          desc: 'Salve o mapping completo (curvatura, espessura, tamanhos, cola e retenção), aniversário, termo de consentimento e o cartão fidelidade de cada cliente.'
+        },
+        {
+          tab: 'servicos',
+          title: '4. Tabela de Serviços do Studio',
+          desc: 'Cadastre seus procedimentos, durações e preços aqui primeiro — assim ao agendar uma cliente, os valores já preenchem sozinhos. Ao concluir, tudo será zerado para você começar!'
+        }
+      ];
+
+      function finishTutorialAndClear() {
+        state.tutorialDone = true;
+        state.tutorialStep = null;
+        state.services = [];
+        state.clients = [];
+        state.appointments = [];
+        state.transactions = [];
+        state.glueOpenedDate = TODAY_ISO;
+        state.activeTab = 'agenda';
+        state.selectedDate = TODAY_ISO;
+        state.financeMonth = TODAY_ISO.slice(0, 7);
+        saveState();
+        document.getElementById('tutorial-card').classList.add('hidden');
+        showToast('Tudo pronto! App zerado para o seu studio.');
+        render();
+      }
+
+      function renderTutorial() {
+        const card = document.getElementById('tutorial-card');
+        if (!card) return;
+        if (state.tutorialDone) {
+          card.classList.add('hidden');
+          return;
+        }
+        const idx = Math.max(0, Math.min(TUTORIAL_STEPS.length - 1, Number(state.tutorialStep || 0)));
+        const step = TUTORIAL_STEPS[idx];
+        document.getElementById('tut-step-badge').textContent = `Tutorial ${idx + 1}/${TUTORIAL_STEPS.length}`;
+        document.getElementById('tut-title').textContent = step.title;
+        document.getElementById('tut-desc').textContent = step.desc;
+        const prevBtn = document.getElementById('tut-prev-btn');
+        const nextBtn = document.getElementById('tut-next-btn');
+        prevBtn.classList.toggle('invisible', idx === 0);
+        nextBtn.textContent = idx === TUTORIAL_STEPS.length - 1 ? 'Começar do Zero ✓' : 'Próximo →';
+        card.classList.remove('hidden');
+      }
+
+      document.getElementById('tut-skip-btn').addEventListener('click', finishTutorialAndClear);
+      document.getElementById('tut-prev-btn').addEventListener('click', () => {
+        const prevIdx = Math.max(0, Number(state.tutorialStep || 0) - 1);
+        state.tutorialStep = prevIdx;
+        state.activeTab = TUTORIAL_STEPS[prevIdx].tab;
+        saveState();
+        render();
+      });
+      document.getElementById('tut-next-btn').addEventListener('click', () => {
+        const curIdx = Number(state.tutorialStep || 0);
+        if (curIdx >= TUTORIAL_STEPS.length - 1) {
+          finishTutorialAndClear();
+          return;
+        }
+        const nextIdx = curIdx + 1;
+        state.tutorialStep = nextIdx;
+        state.activeTab = TUTORIAL_STEPS[nextIdx].tab;
+        saveState();
+        render();
+      });
 
       // Generate PNG apple-touch-icon for iOS Home Screen
       (function setIosIcon() {
