@@ -31,9 +31,42 @@ jobs:
           fi
           npm install
           npx cap add android
-          if [ -d "android-icons" ]; then
-            cp -r android-icons/* android/app/src/main/res/
-          fi
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          pip install pillow
+          python3 - << 'PY'
+          import os
+          from PIL import Image, ImageDraw
+
+          def draw_lash_icon(size):
+              img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+              px = img.load()
+              for y in range(size):
+                  for x in range(size):
+                      t = (x + y) / (2.0 * max(1, size - 1))
+                      px[x, y] = (int(168*(1-t)+126*t), int(85*(1-t)+34*t), int(247*(1-t)+206*t), 255)
+              draw = ImageDraw.Draw(img)
+              s = size / 64.0
+              lw = max(2, int(round(3.4 * s)))
+              pts = []
+              for i in range(41):
+                  u = i / 40.0
+                  x = (1-u)**2*14 + 2*(1-u)*u*32 + u**2*50
+                  y = (1-u)**2*35 + 2*(1-u)*u*17 + u**2*35
+                  pts.append((x*s, y*s))
+              draw.line(pts, fill=(255,255,255,255), width=lw, joint='curve')
+              for (x1,y1),(x2,y2) in [((18,29),(14,21)),((24,24),(22,15)),((32,22),(32,12)),((40,24),(42,15)),((46,29),(50,21))]:
+                  draw.line([(x1*s,y1*s),(x2*s,y2*s)], fill=(255,255,255,255), width=lw)
+              cx, cy, rad = 32*s, 36*s, 5.2*s
+              draw.ellipse([cx-rad, cy-rad, cx+rad, cy+rad], outline=(255,255,255,255), width=lw)
+              return img
+
+          for folder, sz in {'mipmap-mdpi':48,'mipmap-hdpi':72,'mipmap-xhdpi':96,'mipmap-xxhdpi':144,'mipmap-xxxhdpi':192}.items():
+              d = os.path.join('android/app/src/main/res', folder)
+              os.makedirs(d, exist_ok=True)
+              im = draw_lash_icon(sz)
+              im.save(os.path.join(d, 'ic_launcher.png'))
+              im.save(os.path.join(d, 'ic_launcher_round.png'))
+          PY
           npx cap sync android
 
       - name: Build Debug APK
